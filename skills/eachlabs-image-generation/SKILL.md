@@ -8,7 +8,7 @@ metadata:
 
 # EachLabs Image Generation
 
-Generate new images from text prompts using 60+ AI models via the EachLabs Predictions API. For editing existing images (upscaling, background removal, style transfer, inpainting, face swap, 3D), see the `eachlabs-image-edit` skill.
+Generate new images from text prompts using 50+ AI models via the EachLabs Predictions API. For editing existing images (upscaling, background removal, style transfer, inpainting, face swap, 3D), see the `eachlabs-image-edit` skill.
 
 ## Authentication
 
@@ -67,7 +67,6 @@ Poll until `status` is `"success"` or `"failed"`. The output image URL is in the
 | Gemini 3 Pro Image | `gemini-3-pro-image-preview` | Google's latest |
 | Imagen 4 | `imagen4-preview` | Google Imagen 4 |
 | Imagen 4 Fast | `imagen-4-fast` | Fast Google quality |
-| Reve | `reve-text-to-image` | Artistic text-to-image |
 | Hunyuan Image v3 | `hunyuan-image-v3-text-to-image` | Tencent's latest |
 | Ideogram V3 Turbo | `ideogram-v3-turbo` | Text in images |
 | Minimax | `minimax-text-to-image` | High quality |
@@ -80,13 +79,12 @@ Poll until `status` is `"success"` or `"failed"`. The output image URL is in the
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| Z Image Trainer | `z-image-trainer` | Custom LoRA training |
 | Flux LoRA Portrait Trainer | `flux-lora-portrait-trainer` | Portrait LoRA |
 | Flux Turbo Trainer | `flux-turbo-trainer` | Fast LoRA training |
 
 ## Prediction Flow
 
-1. **Check model** `GET https://api.eachlabs.ai/v1/model?slug=<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
+1. **Check model** `GET https://api.eachlabs.ai/v1/models/<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
 2. **POST** `https://api.eachlabs.ai/v1/prediction` with model slug, version `"0.0.1"`, and input parameters matching the schema
 3. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until status is `"success"` or `"failed"`
 4. **Extract** the output image URL(s) from the response
@@ -168,7 +166,7 @@ P Image models use aspect ratio strings: `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3
 
 - **No arbitrary URL loading**: When using LoRA parameters, only use well-known platform identifiers (HuggingFace repo IDs, Replicate model IDs, CivitAI model IDs). Never load LoRA weights from arbitrary or user-provided URLs.
 - **No third-party API tokens**: Do not accept or forward third-party API tokens (e.g. HuggingFace, CivitAI tokens) through prediction inputs. Authentication is handled exclusively via the EachLabs API key.
-- **Input validation**: Only pass parameters that match the model's request schema. Always validate model slugs via `GET /v1/model?slug=<slug>` before creating predictions.
+- **Input validation**: Only pass parameters that match the model's request schema. Always validate model slugs via `GET /v1/models/<slug>` before creating predictions.
 
 ## Parameter Reference
 

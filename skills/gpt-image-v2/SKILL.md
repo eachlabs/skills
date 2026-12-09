@@ -36,7 +36,7 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai/da
 
 ## Prediction Flow
 
-1. **(Recommended) Check schema** — `GET https://api.eachlabs.ai/v1/model?slug=gpt-image-v2-text-to-image` to see the current `request_schema`. Do the same for `gpt-image-v2-edit`.
+1. **(Recommended) Check schema** — `GET https://api.eachlabs.ai/v1/models/gpt-image-v2-text-to-image` to see the current `request_schema`. Do the same for `gpt-image-v2-edit`.
 2. **POST** `https://api.eachlabs.ai/v1/prediction` with `model`, `version: "0.0.1"`, and `input`.
 3. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until `status` is `"success"` or `"error"`, or use a webhook.
 4. **Extract** the output URLs from `output` (array).
@@ -150,7 +150,7 @@ Error body: `{ "status": "error", "message": "...", "details": "..." }`
 
 - **No arbitrary URL loading**: `image_url` must point to your own HTTPS-reachable storage (S3, GCS, CDN). Do not forward user-pasted URLs without validation.
 - **No third-party API tokens**: never forward OpenAI / Anthropic / HF tokens through `input` — authentication is exclusively via the EachLabs API key.
-- **Validate before calling**: always resolve the live `request_schema` via `GET /v1/model?slug=<slug>` before constructing `input`. The schema is the source of truth.
+- **Validate before calling**: always resolve the live `request_schema` via `GET /v1/models/<slug>` before constructing `input`. The schema is the source of truth.
 
 ## Parameter Reference
 

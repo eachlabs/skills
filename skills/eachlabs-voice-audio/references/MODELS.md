@@ -26,29 +26,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 
 ---
 
-## ElevenLabs | Text to Speech with Timestamp
-
-**Slug:** `elevenlabs-text-to-speech-with-timestamp`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `text` | string | Yes | — | — | — |
-| `model_id` | string | No | `"eleven_multilingual_v2"` | eleven_multilingual_v2,eleven_flash_v2_5,eleven_turbo_v2_5,eleven_turbo_v2,el... | — |
-| `voice_id` | string | Yes | — | {"9BWtsMINqrJLrRacOk9x":{"title":"Aria","audio":"https://storage.googleapis.c... | Select a voice while using the web/ui, or send only the raw ElevenLabs voice_id string (e.g. "EXAVITQu4vr4xnSDxMaL") ... |
-| `language_code` | string | No | — | — | Language code (ISO 639-1) used to enforce a language for the model and text normalization. If the model does not supp... |
-| `stability` | number | No | `"0.5"` | — | — |
-| `use_speaker_boost` | boolean | No | — | — | — |
-| `similarity_boost` | number | No | `"0.7"` | — | — |
-| `style` | number | No | — | — | — |
-| `speed` | number | No | — | — | — |
-| `seed` | integer | No | — | — | — |
-| `previous_text` | string | No | — | — | — |
-| `next_text` | string | No | — | — | — |
-| `apply_text_normalization` | string | No | `"auto"` | auto,on,off | — |
-| `apply_language_text_normalization` | boolean | No | — | — | — |
-
----
-
 ## Minimax Music v2
 
 **Slug:** `minimax-music-v2`
@@ -58,38 +35,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 | `audio_setting` | object | No | — | — | — |
 | `prompt` | string | Yes | — | — | A description of the music, specifying style, mood, and scenario. 10-300 characters. |
 | `lyrics_prompt` | string | Yes | — | — | Lyrics of the song. Use n to separate lines. You may add structure tags like [Intro], [Verse], [Chorus], [Bridge], [O... |
-
----
-
-## Elevenlabs Text to Dialogue
-
-**Slug:** `elevenlabs-text-to-dialogue`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `inputs` | array | Yes | — | — | — |
-| `model_id` | string | No | `"eleven_v3"` | eleven_v3 | — |
-| `stability` | number | No | `"0.5"` | — | — |
-| `language_code` | string | No | — | — | Language code (ISO 639-1) used to enforce a language for the model and text normalization. If the model does not supp... |
-| `seed` | integer | No | — | — | If specified, our system will make a best effort to sample deterministically, such that repeated requests with the sa... |
-| `apply_text_normalization` | string | No | `"auto"` | auto,on,off | This parameter controls text normalization with three modes: ‘auto’, ‘on’, and ‘off’. When set to ‘auto’, the system ... |
-
----
-
-## Elevenlabs Voice Design V2
-
-**Slug:** `elevenlabs-voice-design-v2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `voice_description` | string | Yes | — | — | Description to use for the created voice. |
-| `text` | string | No | — | — | Text to generate, text length has to be between 100 and 1000. |
-| `auto_generate_text` | boolean | No | `"false"` | — | Whether to automatically generate a text suitable for the voice description. |
-| `model_id` | string | No | `"eleven_multilingual_ttv_v2"` | eleven_multilingual_ttv_v2 | — |
-| `loudness` | number | No | `"0.5"` | — | Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. |
-| `seed` | integer | No | — | — | Random number that controls the voice generation. Same seed with same inputs produces same voice. max: 2147483646 |
-| `guidance_scale` | integer | No | `"5"` | — | Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher n... |
-| `quality` | number | No | `"0"` | — | Higher quality results in better voice output but less variety. |
 
 ---
 
@@ -130,48 +75,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 
 ---
 
-## Play AI | Text to Speech | Dialog
-
-**Slug:** `play-ai-text-to-speech-dialog`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `input` | string | No | — | — | The dialogue text with turn prefixes to distinguish speakers. |
-| `voices` | array | Yes | — | — | The unique ID of a PlayHT or Cloned Voice, or a name from the available presets. |
-| `response_format` | string | No | `"url"` | url | The format of the response. |
-| `seed` | integer | No | — | — | An integer number greater than or equal to 0. If equal to null or not provided, a random seed will be used. Useful to... |
-
----
-
-## ElevenLabs | Sound Effects
-
-**Slug:** `elevenlabs-sound-effects`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `text` | string | Yes | — | — | — |
-| `duration_seconds` | integer | No | `"1"` | — | The duration of the sound which will be generated in seconds. Must be at least 0.5 and at most 22. If set to None we ... |
-| `prompt_influence` | number | No | `"0.3"` | — | A higher prompt influence makes your generation follow the prompt more closely while also making generations less var... |
-
----
-
-## ElevenLabs | Text to Speech
-
-**Slug:** `elevenlabs-text-to-speech`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `text` | string | Yes | — | — | — |
-| `model_id` | string | Yes | `"eleven_v3"` | eleven_multilingual_v2,eleven_flash_v2_5,eleven_turbo_v2_5,eleven_turbo_v2,el... | — |
-| `voice_id` | string | Yes | — | {"9BWtsMINqrJLrRacOk9x":{"title":"Aria","audio":"https://storage.googleapis.c... | Select a voice while using the web/ui, or send only the raw ElevenLabs voice_id string (e.g. "EXAVITQu4vr4xnSDxMaL") ... |
-| `use_speaker_boost` | boolean | No | `"false"` | — | Boost the similarity of the synthesized speech and the voice at the cost of some generation speed. |
-| `style` | number | No | `"0"` | — | High values are recommended if the style of the speech should be exaggerated compared to the uploaded audio. Higher v... |
-| `similarity_boost` | number | No | `"0.7"` | — | High enhancement boosts overall voice clarity and target speaker similarity. Very high values can cause artifacts, so... |
-| `stability` | number | No | `"0.5"` | — | Increasing stability will make the voice more consistent between re-generations, but it can also make it sounds a bit... |
-| `seed` | integer | No | — | — | If specified, our system will make a best effort to sample deterministically, such that repeated requests with the sa... |
-
----
-
 ## Kokoro 82M
 
 **Slug:** `kokoro-82m`
@@ -185,25 +88,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 ---
 
 # Voice To Text
-
----
-
-## ElevenLabs | Speech to Text Scribe V2
-
-**Slug:** `elevenlabs-speech-to-text-scribe-v2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `media_url` | string | Yes | — | — | — |
-| `language_code` | string | No | — | — | An ISO-639-1 or ISO-639-3 language_code corresponding to the language of the audio file. Can sometimes improve transc... |
-| `tag_audio_events` | boolean | No | `"false"` | — | Whether to tag audio events like (laughter), (footsteps), etc. in the transcription. |
-| `num_speakers` | integer | No | — | — | The maximum amount of speakers talking in the uploaded file. Can help with predicting who speaks when. The maximum am... |
-| `timestamps_granularity` | string | No | `"word"` | none,word,character | The granularity of the timestamps in the transcription. ‘word’ provides word-level timestamps and ‘character’ provide... |
-| `diarize` | boolean | No | `"false"` | — | Whether to annotate which speaker is currently talking in the uploaded file. |
-| `diarization_threshold` | number | No | — | — | Diarization threshold to apply during speaker diarization. A higher value means there will be a lower chance of one s... |
-| `temperature` | number | No | — | — | Controls the randomness of the transcription output. Accepts values between 0.0 and 2.0, where higher values result i... |
-| `seed` | integer | No | — | — | — |
-| `use_multi_channel` | boolean | No | `"false"` | — | Whether the audio file contains multiple channels where each channel contains a single speaker. When enabled, each ch... |
 
 ---
 
@@ -272,23 +156,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 
 ---
 
-## ElevenLabs | Speech to Text
-
-**Slug:** `elevenlabs-speech-to-text`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `diarization_threshold` | number | No | `"0.22"` | — | Diarization threshold to apply during speaker diarization. A higher value means there will be a lower chance of one s... |
-| `audio_url` | string | Yes | — | — | — |
-| `model_id` | string | Yes | `"scribe_v1"` | scribe_v1,scribe_v1_experimental | — |
-| `language_code` | string | No | — | — | An ISO-639-1 or ISO-639-3 language_code corresponding to the language of the audio file. Can sometimes improve transc... |
-| `tag_audio_events` | boolean | No | — | — | — |
-| `num_speakers` | integer | No | — | — | — |
-| `timestamp_granularity` | string | No | `"none"` | none,word,character | — |
-| `diarize` | boolean | No | `"false"` | — | Whether to annotate which speaker is currently talking in the uploaded file. |
-
----
-
 ## Incredibly Fast Whisper
 
 **Slug:** `incredibly-fast-whisper`
@@ -342,118 +209,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 
 ---
 
-## Elevenlabs Voice Design V3
-
-**Slug:** `elevenlabs-voice-design-v3`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `voice_description` | string | Yes | — | — | Description to use for the created voice. |
-| `reference_audio_url` | string | Yes | — | — | — |
-| `prompt_strength` | number | No | `"0"` | — | Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influen... |
-| `text` | string | No | — | — | Text to generate, text length has to be between 100 and 1000. |
-| `auto_generate_text` | boolean | No | `"false"` | — | Whether to automatically generate a text suitable for the voice description. |
-| `guidance_scale` | integer | No | `"5"` | — | Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher n... |
-| `loudness` | number | No | `"0.5"` | — | Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. |
-| `seed` | integer | No | — | — | Random number that controls the voice generation. Same seed with same inputs produces same voice. max: 2147483646 |
-| `model_id` | string | No | `"eleven_ttv_v3"` | eleven_ttv_v3 | — |
-
----
-
-## Chatterbox | Speech to Speech
-
-**Slug:** `chatterbox-speech-to-speech`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `source_audio_url` | string | Yes | — | — | — |
-| `target_voice_audio_url` | string | No | — | — | Optional URL to an audio file to use as a reference for the generated speech. If provided, the model will try to matc... |
-
----
-
-## Stable Audio 2.5 | Audio to Audio
-
-**Slug:** `stable-audio-2-5-audio-to-audio`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to guide the audio generation |
-| `audio_url` | string | Yes | — | — | The audio clip to transform |
-| `strength` | number | No | `"0.8"` | — | Sometimes referred to as denoising, this parameter controls how much influence the `audio_url` parameter has on the g... |
-| `num_inference_steps` | integer | No | `"8"` | — | The number of steps to denoise the audio for |
-| `total_seconds` | integer | No | — | — | The duration of the audio clip to generate. If not provided, it will be set to the duration of the input audio. |
-| `guidance_scale` | integer | No | `"1"` | — | How strictly the diffusion process adheres to the prompt text (higher values make your audio closer to your prompt). |
-| `seed` | integer | No | — | — | — |
-
----
-
-## Stable Audio 2.5 | Inpaint
-
-**Slug:** `stable-audio-2-5-inpaint`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to guide the audio generation |
-| `audio_url` | string | Yes | — | — | The audio clip to inpaint |
-| `seconds_total` | integer | No | `"190"` | — | The duration of the audio clip to generate. If not provided, it will be set to the duration of the input audio. |
-| `guidance_scale` | integer | No | `"1"` | — | How strictly the diffusion process adheres to the prompt text (higher values make your audio closer to your prompt). |
-| `mask_start` | integer | No | `"30"` | — | The start point of the audio mask |
-| `mask_end` | integer | No | `"190"` | — | The end point of the audio mask |
-| `num_inference_steps` | integer | No | `"8"` | — | The number of steps to denoise the audio for |
-| `seed` | integer | No | — | — | — |
-
----
-
-## Elevenlabs Voice Clone
-
-**Slug:** `elevenlabs-voice-clone`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `name` | string | No | — | — | Enter voice name |
-| `files` | array | No | — | — | Upload your files |
-| `remove_background_noise` | boolean | No | — | — | — |
-| `description` | string | No | — | — | Defines the tone, style, and personality of the generated voice. |
-
----
-
-## Audio Trimmer
-
-**Slug:** `audio-trimmer-with-fade`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `audio_file` | string | Yes | — | — | Input MP3 file |
-| `start_time` | integer | Yes | — | — | Start time in MMSS format, e.g., 130 for 1 minute and 30 seconds |
-| `end_time` | integer | Yes | — | — | End time in MMSS format, e.g., 625 for 6 minutes and 25 seconds |
-| `fade_out` | boolean | No | `"false"` | — | Apply fade out effect to the last 2.5 seconds |
-
----
-
-## ElevenLabs | Voice Changer
-
-**Slug:** `elevenlabs-voice-changer`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `audio_url` | string | Yes | — | — | — |
-| `model_id` | string | No | `"eleven_english_sts_v2"` | eleven_english_sts_v2 | — |
-| `voice_id` | string | Yes | — | {"9BWtsMINqrJLrRacOk9x":{"title":"Aria","audio":"https://storage.googleapis.c... | Select a voice while using the web/ui, or send only the raw ElevenLabs voice_id string (e.g. "EXAVITQu4vr4xnSDxMaL") ... |
-
----
-
-## ElevenLabs | Dubbing
-
-**Slug:** `elevenlabs-dubbing`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `source_url` | string | Yes | — | — | URL of the source video/audio file. |
-| `source_lang` | string | No | — | — | — |
-| `target_lang` | string | Yes | — | — | — |
-
----
-
 ## XTTS
 
 **Slug:** `xtts-v2`
@@ -464,19 +219,6 @@ Complete parameter reference for all voice and audio models. All models use vers
 | `speaker` | string | Yes | — | — | This determines the specific voice or persona that will speak the provided text. |
 | `language` | string | No | `"en"` | en,es,fr,de,it,pt,pl,tr,ru,nl,cs,ar,zh,hu,ko,hi | This refers to the choice of language for the text-to-speech synthesis. |
 | `cleanup_voice` | boolean | No | `"true"` | — | This option helps in refining and improving the quality of the generated speech. |
-
----
-
-## Open Voice
-
-**Slug:** `openvoice`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `audio` | string | Yes | `"https://cdn.eachlabs.ai/ipfs/3FA9ck5a0woAEJulGzeg3CJkcPVBcLCfdixBNrAxA8ediDrlA/out.wav"` | — | Input reference audio |
-| `text` | string | No | `"Did you ever hear a folk tale about a giant turtle?"` | — | Input text |
-| `language` | string | No | `"EN_NEWEST"` | EN_NEWEST,EN,ES,FR,ZH,JP,KR | An enumeration. |
-| `speed` | number | No | `"1"` | — | Set speed scale of the output audio |
 
 ---
 
