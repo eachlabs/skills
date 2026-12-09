@@ -379,8 +379,7 @@ Inputs: `{"product_id": "27"}`
   `POST`, `PUT` or `PATCH`), `timeout_seconds` (up to 30 recommended) and `fail_on_status`.
 - Set `fail_on_status` to `"non_2xx"` so an error response stops the run.
 - To run your own code, deploy it as an HTTPS endpoint (a serverless function is enough), `POST`
-  the inputs to it, and read its JSON reply in the next step. Organizations in the private beta can
-  use the `eachlabs-python-step` model instead.
+  the inputs to it, and read its JSON reply in the next step.
 - Only public URLs are reachable. Definitions are stored, so use scoped, read-only tokens in `headers`.
 
 ## 7. Let AI choose the path

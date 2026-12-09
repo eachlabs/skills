@@ -24,17 +24,8 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 | Task | Model | Slug |
 |------|-------|------|
-| Product photoshoot | Product to Photoshoot | `product-to-photoshoot` |
-| Product on model | Product Photo to Modelshoot | `product-photo-to-modelshoot` |
-| Color variations | Product Colors | `product-colors` |
-| Food photography | Food Photos | `food-photos` |
-| Background removal | Product Background Remover | `product-backround-remover` |
-| Image upscaling | Product Photo Upscaler | `product-photo-upscaler` |
-| Home scene placement | Product Home View | `product-home-view` |
 | Product shot | Bria Product Shot | `bria-product-shot` |
 | Product shoot | Product Shoot | `product-shoot` |
-| Product arc shot | Eachlabs Product Arc Shot | `eachlabs-product-arc-shot-v1` |
-| Product zoom in | Eachlabs Product Zoom In | `eachlabs-product-zoom-in-v1` |
 
 ### General Purpose
 
@@ -48,12 +39,11 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 | Background removal | Eachlabs BG Remover | `eachlabs-bg-remover-v1` |
 | Image upscaling | Eachlabs Upscaler Pro | `eachlabs-image-upscaler-pro-v1` |
 | Ad inpainting | SDXL Ad Inpaint | `sdxl-ad-inpaint` |
-| Custom product style | Z Image Trainer | `z-image-trainer` |
 | Product video | Pixverse v5.6 Image-to-Video | `pixverse-v5-6-image-to-video` |
 
 ## Prediction Flow
 
-1. **Check model** `GET https://api.eachlabs.ai/v1/model?slug=<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
+1. **Check model** `GET https://api.eachlabs.ai/v1/models/<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
 2. **POST** `https://api.eachlabs.ai/v1/prediction` with model slug, version `"0.0.1"`, and input matching the schema
 3. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until status is `"success"` or `"failed"`
 4. **Extract** output URL from response

@@ -181,7 +181,7 @@ Complete parameter reference for all image editing models. All models use versio
 | `prompt` | string | Yes | — | — | Natural-language edit instruction. Be explicit about what to keep vs change. |
 | `image_url` | string | Yes | — | Publicly reachable HTTPS URL | Reference image to edit. |
 
-GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-following and reference preservation. Reference images are **always processed at high fidelity**, so image-input tokens (and cost) run higher than v1.5 — prefer downscaling references to 1024px on the long edge unless detail matters. Dynamic token-based pricing: text in $5/M, image in $10/M, text out $40/M, image out $30/M. Typical runtime ~100s. Additional GPT Image family parameters may be available — resolve the live schema via `GET /v1/model?slug=gpt-image-v2-edit` before using them. See the dedicated `gpt-image-v2` skill for full details.
+GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-following and reference preservation. Reference images are **always processed at high fidelity**, so image-input tokens (and cost) run higher than v1.5 — prefer downscaling references to 1024px on the long edge unless detail matters. Dynamic token-based pricing: text in $5/M, image in $10/M, text out $40/M, image out $30/M. Typical runtime ~100s. Additional GPT Image family parameters may be available — resolve the live schema via `GET /v1/models/gpt-image-v2-edit` before using them. See the dedicated `gpt-image-v2` skill for full details.
 
 ---
 
@@ -235,55 +235,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Z Image | Turbo | Controlnet | Lora
-
-**Slug:** `z-image-turbo-controlnet-lora`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to generate an image from. |
-| `image_url` | string | Yes | — | — | URL of Image for ControlNet generation. |
-| `control_scale` | number | No | `"0.9"` | — | The scale of the controlnet conditioning. |
-| `control_start` | number | No | `"0"` | — | The start of the controlnet conditioning. |
-| `control_end` | number | No | `"0.4"` | — | The end of the controlnet conditioning. |
-| `preprocess` | string | No | `"none"` | none,canny,depth,pose | What kind of preprocessing to apply to the image, if any. Default value: "none" |
-| `loras` | array | No | — | — | — |
-| `image_size` | string | No | `"auto"` | square_hd,square,portrait_4_3,portrait_16_9,landscape_4_3,landscape_16_9,auto | The size of the generated image. |
-| `num_inference_steps` | integer | No | `"8"` | — | The number of inference steps to perform. |
-| `seed` | integer | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-| `sync_mode` | boolean | No | `"false"` | — | If True, the media will be returned as a data URI and the output data won't be available in the request history. |
-| `num_images` | integer | No | `"1"` | — | The number of images to generate. |
-| `enable_safety_checker` | boolean | No | `"true"` | — | If set to true, the safety checker will be enabled. |
-| `enable_prompt_expansion` | boolean | No | — | — | true |
-| `output_format` | string | No | `"png"` | jpeg,png,webp | The format of the generated image. |
-| `acceleration` | string | No | `"none"` | none,regular,high | The acceleration level to use. |
-
----
-
-## Z Image | Turbo | Controlnet
-
-**Slug:** `z-image-turbo-controlnet`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to generate an image from. |
-| `image_url` | string | Yes | — | — | URL of Image for ControlNet generation. |
-| `image_size` | string | No | `"auto"` | square_hd,square,portrait_4_3,portrait_16_9,landscape_4_3,landscape_16_9,auto | The size of the generated image. |
-| `num_inference_steps` | integer | No | `"8"` | — | The number of inference steps to perform. |
-| `num_images` | integer | No | `"1"` | — | The number of images to generate. |
-| `enable_prompt_expansion` | boolean | No | `"False"` | — | Whether to enable prompt expansion. Note: this will increase the price by 0.0025 credits per request. |
-| `output_format` | string | No | `"png"` | jpeg,png,webp | The format of the generated image. |
-| `acceleration` | string | No | `"none"` | none,regular,high | The acceleration level to use. |
-| `control_scale` | number | No | `"0.9"` | — | The scale of the controlnet conditioning. |
-| `control_start` | number | No | `"0"` | — | The start of the controlnet conditioning. |
-| `control_end` | number | No | `"0.4"` | — | The end of the controlnet conditioning. |
-| `enable_safety_checker` | boolean | No | `"True"` | — | If set to true, the safety checker will be enabled. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
-| `preprocess` | string | No | `"none"` | none,canny,depth,pose | What kind of preprocessing to apply to the image, if any. |
-| `seed` | integer | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-
----
-
 ## Z Image | Turbo | Image to Image
 
 **Slug:** `z-image-turbo-image-to-image`
@@ -302,56 +253,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `output_format` | string | No | `"png"` | jpeg,png,webp | The format of the generated image. |
 | `acceleration` | string | No | `"none"` | none,regular,high | The acceleration level to use. |
 | `seed` | integer | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-
----
-
-## Nano Banana Pro - Sketch
-
-**Slug:** `nano-banana-pro-sketch`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `person` | string | Yes | — | — | — |
-
----
-
-## Nano Banana Pro - Photoshoot
-
-**Slug:** `nano-banana-pro-photoshoot`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `person` | string | Yes | — | — | — |
-
----
-
-## Nano Banana Pro - Comic Art
-
-**Slug:** `nano-banana-pro-comic-art`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `person` | string | Yes | — | — | — |
-
----
-
-## Nano Banana Pro - Realism
-
-**Slug:** `nano-banana-pro-realism`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `person` | string | Yes | — | — | — |
-
----
-
-## Nano Banana Pro - Biometric Photo
-
-**Slug:** `nano-banana-pro-biometric-photo`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `person` | string | Yes | — | — | — |
 
 ---
 
@@ -514,35 +415,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Reve | Fast | Remix
-
-**Slug:** `reve-fast-remix`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text description of the desired image. May include XML img tags like <img>0</img> to refer to specific images by ... |
-| `image_urls` | array | Yes | — | — | List of URLs of reference images. Must provide between 1 and 4 images (inclusive). Each image must be less than 1.5 M... |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16,3:2,2:3,4:3,3:4,1:1 | The desired aspect ratio of the generated image. If not provided, will be smartly chosen by the model. |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | No | `"png"` | png,jpeg,webp | Output format for the generated image. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
-
----
-
-## Reve |  Fast | Edit
-
-**Slug:** `reve-fast-edit`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text description of how to edit the provided image. |
-| `image_url` | string | Yes | — | — | URL of the reference image to edit. Must be publicly accessible or base64 data URI. Supports PNG, JPEG, WebP, AVIF, a... |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | No | `"png"` | png,jpeg,webp | Output format for the generated image. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
-
----
-
 ## Flux Vision Upscaler
 
 **Slug:** `flux-vision-upscaler`
@@ -556,25 +428,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `guidance` | number | No | `"1"` | — | CFG/guidance scale (0-20). Controls how closely the model follows the guidance. |
 | `steps` | integer | No | `"20"` | — | Number of inference steps (4-50). |
 | `enable_safety_checker` | boolean | No | `"True"` | — | Whether to enable the safety checker. |
-
----
-
-## Chrono Edit
-
-**Slug:** `chrono-edit`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | The image to edit. |
-| `prompt` | string | Yes | — | — | The prompt to edit the image. |
-| `enable_prompt_expansion` | boolean | No | `"True"` | — | Whether to enable prompt expansion. |
-| `enable_temporal_reasoning` | boolean | No | `"False"` | — | Whether to enable temporal reasoning. |
-| `enable_safety_checker` | boolean | No | `"True"` | — | Whether to enable the safety checker. |
-| `num_inference_steps` | integer | No | `"8"` | — | The number of inference steps to perform. |
-| `num_temporal_reasoning_steps` | integer | No | `"8"` | — | The number of temporal reasoning steps to perform. |
-| `seed` | integer | No | — | — | The seed for the inference. |
-| `output_format` | string | No | `"jpeg"` | jpeg,png,webp | The format of the output image. |
-| `sync_mode` | boolean | No | `"False"` | — | Whether to return the image in sync mode. |
 
 ---
 
@@ -614,46 +467,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `output_format` | string | No | `"png"` | jpeg,png | The format of the generated image. |
 | `negative_prompt` | string | No | ` ` | — | The negative prompt for the generation |
 | `acceleration` | string | No | `"regular"` | none, regular | Acceleration level for image generation. Options: 'none', 'regular'. Higher acceleration increases speed. 'regular' b... |
-
----
-
-## Reve | Remix
-
-**Slug:** `reve-remix`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text description of the desired image. May include XML img tags like <img>0</img> to refer to specific images by ... |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16,3:2,2:3,4:3,3:4,1:1 | The desired aspect ratio of the generated image. If not provided, will be smartly chosen by the model. |
-| `image_urls` | array | Yes | — | — | List of URLs of reference images. Must provide between 1 and 4 images (inclusive). Each image must be less than 1.5 M... |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | No | `"png"` | png,jpeg,webp | Output format for the generated image. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
-
----
-
-## Reve | Edit
-
-**Slug:** `reve-edit`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text description of how to edit the provided image. |
-| `image_url` | string | Yes | — | — | URL of the reference image to edit. Must be publicly accessible or base64 data URI. Supports PNG, JPEG, WebP, AVIF, a... |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | Yes | `"png"` | png,jpeg,webp | Output format for the generated image. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
-
----
-
-## Dream Omni 2 | Edit
-
-**Slug:** `dreamomni2-edit`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_urls` | array | Yes | — | — | You can use only with to 2 images. |
-| `prompt` | string | Yes | — | — | The prompt to edit the image. |
 
 ---
 
@@ -714,16 +527,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Salih Girgin Fog Effect | Image to Image
-
-**Slug:** `salih-girgin-fog-effect-image-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | — |
-
----
-
 ## Wan | 2.5 | Preview | Image to Image
 
 **Slug:** `wan-2-5-preview-image-to-image`
@@ -776,26 +579,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `output_format` | string | No | `"png"` | jpeg,png | The format of the generated image. |
 | `negative_prompt` | string | No | ` ` | — | The negative prompt for the generation |
 | `acceleration` | string | No | `"regular"` | none,regular,high | Acceleration level for image generation. Options: 'none', 'regular'. Higher acceleration increases speed. 'regular' b... |
-
----
-
-## Tencent | Flux | Srpo | Image to Image
-
-**Slug:** `tencent-flux-srpo-image-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | The URL of the image to generate an image from. |
-| `prompt` | string | Yes | — | — | The prompt to generate an image from. |
-| `num_inference_steps` | integer | No | `"40"` | — | The number of inference steps to perform. |
-| `strength` | number | No | `"0.95"` | — | The strength of the initial image. Higher strength values are better for this model. |
-| `seed` | string | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-| `guidance_scale` | number | No | `"4.5"` | — | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when lo... |
-| `sync_mode` | boolean | No | `"False"` | — | If set to true, the function will wait for the image to be generated and uploaded before returning the response. This... |
-| `num_images` | integer | No | — | — | The number of images to generate. |
-| `enable_safety_checker` | boolean | No | `"True"` | — | If set to true, the safety checker will be enabled. |
-| `output_format` | string | No | `"jpeg"` | jpeg,png | The format of the generated image. |
-| `acceleration` | string | No | `"none"` | none,regular,high | The speed of the generation. The higher the speed, the faster the generation. |
 
 ---
 
@@ -855,27 +638,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Flux Krea | Lora | Image to Image
-
-**Slug:** `flux-krea-lora-image-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to generate an image from. |
-| `image_url` | string | Yes | — | — | URL of image to use for inpainting. or img2img |
-| `loras` | array | No | — | — | The LoRAs to use for the image generation. You can use any number of LoRAs and they will be merged together to genera... |
-| `image_size` | string | No | `"square"` | square_hd,square,portrait_4_3,portrait_16_9,landscape_4_3,landscape_16_9 | The size of the generated image. |
-| `num_inference_steps` | integer | No | `"28"` | — | The number of inference steps to perform. |
-| `guidance_scale` | number | No | `"3.5"` | — | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when lo... |
-| `sync_mode` | boolean | No | `"False"` | — | If set to true, the function will wait for the image to be generated and uploaded before returning the response. This... |
-| `num_images` | integer | No | `"1"` | — | The number of images to generate. This is always set to 1 for streaming output. |
-| `enable_safety_checker` | boolean | No | `"True"` | — | If set to true, the safety checker will be enabled. |
-| `output_format` | string | No | `"jpeg"` | jpeg,png | The format of the generated image. |
-| `strength` | number | No | `"0.85"` | — | The strength to use for inpainting/image-to-image. Only used if the image_url is provided. 1.0 is completely remakes ... |
-| `seed` | integer | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-
----
-
 ## Bria | Product Shot
 
 **Slug:** `bria-product-shot`
@@ -894,17 +656,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `manual_placement_selection` | string | No | `"bottom_center"` | upper_left,upper_right,bottom_left,bottom_right,right_center,left_center,uppe... | If you've selected placement_type=manual_placement, you should use this parameter to specify which placements/positio... |
 | `padding_values` | string | No | — | — | The desired padding in pixels around the product, when using placement_type=manual_padding. The order of the values i... |
 | `sync_mode` | boolean | No | `"False"` | — | If set to true, the function will wait for the image to be generated and uploaded before returning the response. This... |
-
----
-
-## Kling 1.5 | Kolors Virtual Try On
-
-**Slug:** `kling-v1-5-kolors-virtual-try-on`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `human_image_url` | string | Yes | — | — | Url for the human image. |
-| `garment_image_url` | string | Yes | — | — | Url to the garment image. |
 
 ---
 
@@ -937,46 +688,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Post Proccessing | Vignette
-
-**Slug:** `post-processing-vignette`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `vignette_strength` | number | No | `"0.5"` | — | Vignette strength |
-
----
-
-## Post Proccessing | Solarize
-
-**Slug:** `post-processing-solarize`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `solarize_threshold` | number | No | `"0.5"` | — | Solarize threshold |
-
----
-
-## Post Proccessing | Sharpen
-
-**Slug:** `post-processing-sharpen`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `sharpen_mode` | string | No | `"basic"` | basic,smart,cas | Type of sharpening to apply |
-| `sharpen_radius` | integer | No | `"1"` | — | Sharpen radius (for basic mode) |
-| `sharpen_alpha` | number | No | `"1"` | — | Sharpen strength (for basic mode) |
-| `noise_radius` | integer | No | `"7"` | — | Noise radius for smart sharpen |
-| `preserve_edges` | number | No | `"0.75"` | — | Edge preservation factor |
-| `smart_sharpen_strength` | number | No | `"5"` | — | Smart sharpen strength |
-| `smart_sharpen_ratio` | number | No | `"0.5"` | — | Smart sharpen blend ratio |
-| `cas_amount` | number | No | `"0.8"` | — | CAS sharpening amount |
-
----
-
 ## Post Proccessing | Parabolize
 
 **Slug:** `post-processing-parabolize`
@@ -987,55 +698,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `parabolize_coeff` | number | No | `"1"` | — | Parabolize coefficient |
 | `vertex_x` | number | No | `"0.5"` | — | Vertex X position |
 | `vertex_y` | number | No | `"0.5"` | — | Vertex Y position |
-
----
-
-## Post Proccessing | Grain
-
-**Slug:** `post-processing-grain`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `grain_intensity` | number | No | `"0.4"` | — | Film grain intensity |
-| `grain_scale` | number | No | `"10"` | — | Film grain scale |
-| `grain_style` | string | No | `"modern"` | modern,analog,kodak,fuji,cinematic,newspaper | Style of film grain to apply |
-
----
-
-## Post Proccessing | Dodge Burn
-
-**Slug:** `post-processing-dodge-burn`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `dodge_burn_intensity` | number | No | `"0.5"` | — | Dodge and burn intensity |
-| `dodge_burn_mode` | string | No | `"dodge"` | dodge,burn,dodge_and_burn,burn_and_dodge,linear_dodge,linear_burn | Dodge and burn mode |
-
----
-
-## Post Proccessing | Desaturate
-
-**Slug:** `post-processing-desaturate`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `desaturate_factor` | number | No | `"1"` | — | Desaturation factor |
-| `desaturate_method` | string | No | `"luminance (Rec.709)"` | luminance (Rec.709),luminance (Rec.601),average,lightness | Desaturation method |
-
----
-
-## Post Proccessing | Color Tint
-
-**Slug:** `post-processing-color-tint`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `tint_strength` | number | No | `"1"` | — | Tint strength |
-| `tint_mode` | string | No | `"vintage"` | sepia,red,green,blue,cyan,magenta,yellow,purple,orange,warm,cool,lime,navy,vi... | Tint color mode |
 
 ---
 
@@ -1054,110 +716,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Post Processing | Chromatic Abberation
-
-**Slug:** `post-processing-chromatic-aberration`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `red_shift` | integer | No | `"0"` | — | Red channel shift amount |
-| `red_direction` | string | No | `"horizontal"` | horizontal,vertical | Red channel shift direction |
-| `green_shift` | integer | No | `"0"` | — | Green channel shift amount |
-| `green_direction` | string | No | `"horizontal"` | horizontal,vertical | Green channel shift direction |
-| `blue_shift` | integer | No | `"0"` | — | Blue channel shift amount |
-| `blue_direction` | string | No | `"horizontal"` | horizontal,vertical | Blue channel shift direction |
-
----
-
-## Post Processing | Blur
-
-**Slug:** `post-processing-blur`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `blur_type` | string | No | `"gaussian"` | gaussian,kuwahara | Type of blur to apply |
-| `blur_radius` | integer | No | `"3"` | — | Blur radius |
-| `blur_sigma` | number | No | `"1"` | — | Sigma for Gaussian blur |
-
----
-
-## AI Face Aesthetics
-
-**Slug:** `ai-face-aesthetics`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | Upload your face image |
-| `shape_type` | string | Yes | `"slim_face"` | cheekbone,cut_face,slim_face,long_face,chin_shortening,chin_lengthening,slim_... | Select the shape type |
-| `strength` | number | Yes | `"0.5"` | — | Choose the strength that you want to apply to the face. |
-
----
-
-## Post Proccessing | Combine
-
-**Slug:** `post-processing`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of image to process |
-| `enable_grain` | boolean | No | `"False"` | — | Enable film grain effect |
-| `grain_intensity` | number | No | `"0.4"` | — | Film grain intensity (when enabled) |
-| `grain_scale` | number | No | `"10"` | — | Film grain scale (when enabled) |
-| `grain_style` | string | No | `"modern"` | modern,analog,kodak,fuji,cinematic,newspaper | Style of film grain to apply |
-| `enable_color_correction` | boolean | No | `"False"` | — | Enable color correction |
-| `temperature` | number | No | `"0"` | — | Color temperature adjustment |
-| `brightness` | number | No | `"0"` | — | Brightness adjustment |
-| `contrast` | number | No | `"0"` | — | Contrast adjustment |
-| `saturation` | number | No | `"0"` | — | Saturation adjustment |
-| `gamma` | number | No | `"1"` | — | Gamma adjustment |
-| `enable_chromatic` | boolean | No | `"False"` | — | Enable chromatic aberration |
-| `red_shift` | integer | No | `"0"` | — | Red channel shift amount |
-| `red_direction` | string | No | `"horizontal"` | horizontal,vertical | Red channel shift direction |
-| `green_shift` | integer | No | `"0"` | — | Green channel shift amount |
-| `green_direction` | string | No | `"horizontal"` | horizontal,vertical | Green channel shift direction |
-| `blue_shift` | integer | No | `"0"` | — | Blue channel shift amount |
-| `blue_direction` | string | No | `"horizontal"` | horizontal,vertical | Blue channel shift direction |
-| `enable_blur` | boolean | No | `"False"` | — | Enable blur effect |
-| `blur_type` | string | No | `"gaussian"` | gaussian,kuwahara | Type of blur to apply |
-| `blur_radius` | integer | No | `"3"` | — | Blur radius |
-| `blur_sigma` | number | No | `"1"` | — | Sigma for Gaussian blur |
-| `enable_vignette` | boolean | No | `"False"` | — | Enable vignette effect |
-| `vignette_strength` | number | No | `"0.5"` | — | Vignette strength (when enabled) |
-| `enable_parabolize` | boolean | No | `"False"` | — | Enable parabolize effect |
-| `parabolize_coeff` | number | No | `"1"` | — | Parabolize coefficient |
-| `vertex_x` | number | No | `"0.5"` | — | Vertex X position |
-| `vertex_y` | number | No | `"0.5"` | — | Vertex Y position |
-| `enable_tint` | boolean | No | `"False"` | — | Enable color tint effect |
-| `tint_strength` | number | No | `"1"` | — | Tint strength |
-| `tint_mode` | string | No | `"sepia"` | sepia,red,green,blue,cyan,magenta,yellow,purple,orange,warm,cool,lime,navy,vi... | Tint color mode |
-| `enable_dissolve` | boolean | No | `"False"` | — | Enable dissolve effect |
-| `dissolve_image_url` | string | No | — | — | URL of second image for dissolve |
-| `dissolve_factor` | number | No | `"0.5"` | — | Dissolve blend factor |
-| `enable_dodge_burn` | boolean | No | `"False"` | — | Enable dodge and burn effect |
-| `dodge_burn_intensity` | number | No | `"0.5"` | — | Dodge and burn intensity |
-| `dodge_burn_mode` | string | No | `"dodge"` | dodge,burn,dodge_and_burn,burn_and_dodge,color_dodge,color_burn,linear_dodge,... | Dodge and burn mode |
-| `enable_glow` | boolean | No | `"False"` | — | Enable glow effect |
-| `glow_intensity` | number | No | `"1"` | — | Glow intensity |
-| `glow_radius` | integer | No | `"5"` | — | Glow blur radius |
-| `enable_sharpen` | boolean | No | `"False"` | — | Enable sharpen effect |
-| `sharpen_mode` | string | No | `"basic"` | basic,smart,cas | Type of sharpening to apply |
-| `sharpen_radius` | integer | No | `"1"` | — | Sharpen radius (for basic mode) |
-| `sharpen_alpha` | number | No | `"1"` | — | Sharpen strength (for basic mode) |
-| `noise_radius` | integer | No | `"7"` | — | Noise radius for smart sharpen |
-| `preserve_edges` | number | No | `"0.75"` | — | Edge preservation factor |
-| `smart_sharpen_strength` | number | No | `"5"` | — | Smart sharpen strength |
-| `smart_sharpen_ratio` | number | No | `"0.5"` | — | Smart sharpen blend ratio |
-| `cas_amount` | number | No | `"0.8"` | — | CAS sharpening amount |
-| `enable_solarize` | boolean | No | `"False"` | — | Enable solarize effect |
-| `solarize_threshold` | number | No | `"0.5"` | — | Solarize threshold |
-| `enable_desaturate` | boolean | No | `"False"` | — | Enable desaturation effect |
-| `desaturate_factor` | number | No | `"1"` | — | Desaturation factor |
-| `desaturate_method` | string | No | `"luminance (Rec.709)"` | luminance (Rec.709),luminance (Rec.601),average,lightness | Desaturation method |
-
----
-
 ## Nano Banana | Edit
 
 **Slug:** `nano-banana-edit`
@@ -1171,20 +729,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `sync_mode` | boolean | No | — | — | If True, the media will be returned as a data URI and the output data won't be available in the request history. |
 | `output_format` | string | No | `"jpeg"` | jpeg,png | Output format for the images |
 | `limit_generations` | boolean | No | `"True"` | — | Experimental parameter to limit the number of generations from each round of prompting to 1. Set to True to to disreg... |
-
----
-
-## Minimax | Subject Reference
-
-**Slug:** `minimax-subject-reference`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Prompt |
-| `image_url` | string | Yes | — | — | URL of the subject reference image to use for consistent character appearance |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,16:9,4:3,3:2,2:3,3:4,9:16,21:9 | — |
-| `prompt_optimizer` | boolean | No | `"false"` | — | Controls whether to enable automatic prompt optimization. |
-| `num_images` | integer | No | `"1"` | — | Controls the number of images generated per single request. |
 
 ---
 
@@ -1230,47 +774,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Image Generation
-
-**Slug:** `image-generation`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Image prompt |
-| `image_url_1` | string | Yes | — | — | Image Url |
-| `image_size` | string | No | `"1024x1024"` | 1024x1024,1536x1024,1024x1536 | — |
-| `image_url_2` | string | No | — | — | — |
-| `image_url_3` | string | No | — | — | — |
-| `image_url_4` | string | No | — | — | — |
-
----
-
-## SeedEdit 3.0 | Image Edit
-
-**Slug:** `seededit-3-0`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Text prompt for image generation |
-| `image` | string | Yes | — | — | Input image to edit |
-| `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-| `guidance_scale` | number | No | `"5.5"` | — | Prompt adherence. Higher = more literal. |
-
----
-
-## Couple Image Generation V2
-
-**Slug:** `couple-image-generation-v2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `image_1` | string | Yes | — | — | Person 1 Image |
-| `image_2` | string | Yes | — | — | Person 2 Image |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,16:9,9:16,4:3,3:4,3:2,2:3,4:5,5:4,21:9,9:21,2:1,1:2 | — |
-
----
-
 ## Hairstyle Changer
 
 **Slug:** `change-haircut`
@@ -1285,50 +788,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
 | `output_format` | string | No | `"png"` | jpg,png | An enumeration. |
 | `safety_tolerance` | integer | No | `"2"` | — | Safety tolerance, 0 is most strict and 2 is most permissive. 2 is currently the maximum allowed. |
-
----
-
-## Flux.1 Kontext Dev Lora
-
-**Slug:** `flux-kontext-dev-lora`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `lora_weight` | number | No | `"1"` | — | — |
-| `lora_path` | string | No | — | — | HuggingFace repo ID or platform identifier for the LoRA weights. |
-| `enable_safety_checker` | boolean | No | `"false"` | — | — |
-| `seed` | integer | No | — | — | — |
-| `prompt` | string | Yes | — | — | — |
-| `image_url` | string | Yes | — | — | — |
-
----
-
-## Baby Generator
-
-**Slug:** `baby-generator`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `mother_image` | string | Yes | — | — | Mother Image |
-| `father_image` | string | Yes | — | — | Father Image |
-| `gender` | string | Yes | `"girl"` | girl,boy | Gender |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,16:9,9:16,4:3,3:4,3:2,2:3,4:5,5:4,21:9,9:21,2:1,1:2 | An enumeration. |
-
----
-
-## Runway | Gen4 | Image
-
-**Slug:** `runway-gen4-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `reference_image_1` | string | No | — | — | — |
-| `reference_image_2` | string | No | — | — | — |
-| `reference_image_3` | string | No | — | — | — |
-| `aspect_ratio` | string | Yes | `"1024:1024"` | 1920:1080,1080:1920,1024:1024,1360:768,1080:1080,1168:880,1440:1080,1080:1440... | — |
-| `public_figure_moderation` | string | No | `"auto"` | auto,low | — |
-| `seed` | integer | No | — | — | — |
 
 ---
 
@@ -1444,19 +903,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Eachlabs Garden Design v1
-
-**Slug:** `eachlabs-garden-design-v1`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | — |
-| `garden_style` | string | Yes | `"modern"` | modern,city,contemporary,luxury,apartment,small,vegetable,low_budget,beach,we... | — |
-| `garden_type` | string | Yes | `"backyard"` | backyard,patio,terrace,front_yard,garden,courtyard,pool_area,porch,playground | — |
-| `mode` | string | Yes | `"beautiful_design"` | beautiful_design,creative_design | — |
-
----
-
 ## GPT-1 | Image Edit
 
 **Slug:** `openai-image-edit`
@@ -1485,72 +931,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `image_url_14` | string | No | — | — | — |
 | `image_url_15` | string | No | — | — | — |
 | `image_url_16` | string | No | — | — | — |
-
----
-
-## Eachlabs Image Generation
-
-**Slug:** `eachlabs-image-generation`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `image_url_1` | string | No | — | — | — |
-| `aspect_ratio` | string | No | — | 1:1,2:3,3:2 | — |
-| `image_url_2` | string | No | — | — | — |
-| `image_url_3` | string | No | — | — | — |
-| `image_url_4` | string | No | — | — | — |
-| `image_url_5` | string | No | — | — | — |
-| `image_url_6` | string | No | — | — | — |
-| `image_url_7` | string | No | — | — | — |
-| `image_url_8` | string | No | — | — | — |
-| `image_url_9` | string | No | — | — | — |
-| `image_url_10` | string | No | — | — | — |
-
----
-
-## Action Figure Generator
-
-**Slug:** `action-figure-generator`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `style_slug` | string | Yes | `"digital-nomad"` | doom-scroller,airport-nomad,main-character-energy,therapy-warrior,digital-nom... | — |
-| `image_url_1` | string | Yes | — | — | — |
-| `aspect_ratio` | string | No | — | 1:1,2:3,3:2 | — |
-
----
-
-## Custom Image Generation v2
-
-**Slug:** `custom-image-generation-v2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `aspect_ratio` | string | No | — | 1:1,2:3,3:2 | — |
-| `image_url_2` | string | No | — | — | — |
-| `image_url_1` | string | Yes | — | — | — |
-| `style_slug` | string | Yes | `"ghibli-anime"` | ghibli-anime,vintage-cartoon,simpsons,disney-animation,chibi-art,pixar-3d,fun... | — |
-| `image_url_3` | string | No | — | — | — |
-| `image_url_4` | string | No | — | — | — |
-| `image_url_5` | string | No | — | — | — |
-| `image_url_6` | string | No | — | — | — |
-| `image_url_7` | string | No | — | — | — |
-| `image_url_8` | string | No | — | — | — |
-| `image_url_9` | string | No | — | — | — |
-| `image_url_10` | string | No | — | — | — |
-| `prompt` | string | No | — | — | Text prompt for image generation |
-
----
-
-## Style Changer by ByteDance
-
-**Slug:** `bytedance`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `style` | string | Yes | `"anime_style"` | 3d,realistic_style,angel,anime_style,japanese_comics,princess_style,dreamy,in... | — |
-| `image_url` | string | Yes | — | — | — |
 
 ---
 
@@ -1603,24 +983,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `num_outputs` | integer | No | `"1"` | — | Number of outputs to generate |
 | `num_inference_steps` | integer | No | `"28"` | — | Number of denoising steps. Recommended range is 28-50, and lower number of steps produce lower quality outputs, faster. |
 | `guidance` | number | No | `"10"` | — | Guidance for generated image |
-| `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-| `output_format` | string | No | `"webp"` | webp,jpg,png | An enumeration. |
-| `output_quality` | integer | No | `"80"` | — | Quality when saving the output images, from 0 to 100. 100 is best quality, 0 is lowest quality. Not relevant for .png... |
-| `disable_safety_checker` | boolean | No | — | — | Disable safety checker for generated images. |
-| `megapixels` | string | No | `"1"` | 1,0.25 | An enumeration. |
-
----
-
-## Flux Redux Schnell
-
-**Slug:** `flux-redux-schnell`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `redux_image` | string | Yes | — | — | Input image to condition your output on. This replaces prompt for FLUX.1 Redux models |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,16:9,21:9,3:2,2:3,4:5,5:4,3:4,4:3,9:16,9:21 | An enumeration. |
-| `num_outputs` | integer | No | `"1"` | — | Number of outputs to generate |
-| `num_inference_steps` | integer | No | `"4"` | — | Number of denoising steps. 4 is recommended, and lower number of steps produce lower quality outputs, faster. |
 | `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
 | `output_format` | string | No | `"webp"` | webp,jpg,png | An enumeration. |
 | `output_quality` | integer | No | `"80"` | — | Quality when saving the output images, from 0 to 100. 100 is best quality, 0 is lowest quality. Not relevant for .png... |
@@ -1683,53 +1045,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Omni Zero
-
-**Slug:** `omni-zero`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `seed` | integer | No | `"42"` | — | Random seed for the model |
-| `model` | string | No | `"omni-zero"` | omni-zero,omni-zero-realism | An enumeration. |
-| `prompt` | string | No | `"A person"` | — | Prompt for the model |
-| `negative_prompt` | string | No | `"blurry, out of focus"` | — | Negative prompt for the model |
-| `guidance_scale` | number | No | `"3"` | — | Guidance scale for the model |
-| `number_of_images` | integer | No | `"1"` | — | Number of images to generate |
-| `number_of_steps` | integer | No | `"10"` | — | Number of steps for the model |
-| `image` | string | No | — | — | Base image for the model |
-| `image_strength` | number | No | `"0.15"` | — | Base image strength for the model |
-| `composition_image` | string | No | — | — | Composition image for the model |
-| `composition_strength` | number | No | `"1"` | — | Composition image strength for the model |
-| `style_image` | string | Yes | — | — | Style image for the model |
-| `style_strength` | number | No | `"1"` | — | Style image strength for the model |
-| `identity_image` | string | Yes | — | — | Identity image for the model |
-| `identity_strength` | number | No | `"1"` | — | Identity image strength for the model |
-| `depth_image` | string | No | — | — | Depth image for the model |
-| `depth_strength` | number | No | `"0.5"` | — | Depth image strength for the model, if not supplied the composition image will be used for depth |
-
----
-
-## Stable Diffusion Inpainting
-
-**Slug:** `stable-diffusion-inpainting`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | No | `"a vision of paradise. unreal engine"` | — | Input prompt |
-| `image` | string | Yes | — | — | Initial image to generate variations of. Will be resized to height x width |
-| `mask` | string | Yes | — | — | Black and white image to use as mask for inpainting over the image provided. White pixels are inpainted and black pix... |
-| `num_outputs` | integer | No | `"1"` | — | Number of images to generate. |
-| `height` | integer | No | `"512"` | 64,128,192,256,320,384,448,512,576,640,704,768,832,896,960,1024 | An enumeration. |
-| `width` | integer | No | `"512"` | 64,128,192,256,320,384,448,512,576,640,704,768,832,896,960,1024 | An enumeration. |
-| `negative_prompt` | string | No | — | — | Specify things to not see in the output |
-| `num_inference_steps` | integer | No | `"50"` | — | Number of denoising steps |
-| `guidance_scale` | number | No | `"7.5"` | — | Scale for classifier-free guidance |
-| `scheduler` | string | No | `"DPMSolverMultistep"` | DDIM,K_EULER,DPMSolverMultistep,K_EULER_ANCESTRAL,PNDM,KLMS | An enumeration. |
-| `seed` | integer | No | — | — | Random seed. Leave blank to randomize the seed |
-| `disable_safety_checker` | boolean | No | — | — | Disable safety checker for generated images. This feature is only available through the API. See [https://replicate.c... |
-
----
-
 ## SDXL Controlnet
 
 **Slug:** `sdxl-controlnet`
@@ -1767,62 +1082,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Image Upscaler by Each AI
-
-**Slug:** `each-upscaler`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | input image |
-| `prompt` | string | No | `"masterpiece, best quality, highres, <lora:more_details:0.5> <lora:SDXLrender_v2.0:1>"` | — | Prompt |
-| `negative_prompt` | string | No | `"(worst quality, low quality, normal quality:2) JuggernautNegative-neg"` | — | Negative Prompt |
-| `scale_factor` | number | No | `"2"` | — | Scale factor |
-| `dynamic` | number | No | `"6"` | — | HDR, try from 3 - 9 |
-| `creativity` | number | No | `"0.35"` | — | Creativity, try from 0.3 - 0.9 |
-| `resemblance` | number | No | `"0.6"` | — | Resemblance, try from 0.3 - 1.6 |
-| `tiling_width` | integer | No | `"112"` | 16,32,48,64,80,96,112,128,144,160,176,192,208,224,240,256 | An enumeration. |
-| `tiling_height` | integer | No | `"144"` | 16,32,48,64,80,96,112,128,144,160,176,192,208,224,240,256 | An enumeration. |
-| `sd_model` | string | No | `"juggernaut_reborn.safetensors [338b85bc4f]"` | epicrealism_naturalSinRC1VAE.safetensors [84d76a0328],juggernaut_reborn.safet... | An enumeration. |
-| `scheduler` | string | No | `"DPM++ 3M SDE Karras"` | DPM++ 2M Karras,DPM++ SDE Karras,DPM++ 2M SDE Exponential,DPM++ 2M SDE Karras... | An enumeration. |
-| `num_inference_steps` | integer | No | `"18"` | — | Number of denoising steps |
-| `seed` | integer | No | `"1337"` | — | Random seed. Leave blank to randomize the seed |
-| `downscaling` | boolean | No | — | — | Downscale the image before upscaling. Can improve quality and speed for images with high resolution but lower quality |
-| `downscaling_resolution` | integer | No | `"768"` | — | Downscaling resolution |
-| `lora_links` | string | No | — | — | Link to a lora file you want to use in your upscaling. Multiple links possible, seperated by comma |
-| `custom_sd_model` | string | No | — | — | — |
-| `sharpen` | number | No | `"0"` | — | Sharpen the image after upscaling. The higher the value, the more sharpening is applied. 0 for no sharpening |
-| `mask` | string | No | — | — | Mask image to mark areas that should be preserved during upscaling |
-| `handfix` | string | No | `"disabled"` | disabled,hands_only,image_and_hands | An enumeration. |
-| `pattern` | boolean | No | — | — | Upscale a pattern with seamless tiling |
-| `output_format` | string | No | `"png"` | webp,jpg,png | An enumeration. |
-
----
-
-## Flux Controlnet
-
-**Slug:** `flux-dev-controlnet`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | No | — | — | — |
-| `negative_prompt` | string | No | — | — | Things you do not want to see in your image |
-| `guidance_scale` | number | No | `"3.5"` | — | Guidance scale |
-| `steps` | integer | No | `"28"` | — | Number of steps |
-| `control_type` | string | No | `"depth"` | canny,soft_edge,depth | An enumeration. |
-| `control_strength` | number | No | `"0.5"` | — | Strength of control net. Different controls work better with different strengths. Canny works best with 0.5, soft edg... |
-| `control_image` | string | Yes | — | — | Image to use with control net |
-| `image_to_image_strength` | number | No | `"0"` | — | Strength of image to image control. 0 means none of the control image is used. 1 means the control image is returned ... |
-| `depth_preprocessor` | string | No | `"DepthAnything"` | Midas,Zoe,DepthAnything,Zoe-DepthAnything | An enumeration. |
-| `soft_edge_preprocessor` | string | No | `"HED"` | HED,TEED,PiDiNet | An enumeration. |
-| `lora_url` | string | No | — | — | Optional LoRA model to use. Provide a HuggingFace, Replicate, or CivitAI model identifier. |
-| `lora_strength` | number | No | `"1"` | — | Strength of LoRA model |
-| `return_preprocessed_image` | boolean | No | — | — | Return the preprocessed image used to control the generation process. Useful for debugging. |
-| `output_format` | string | No | `"webp"` | webp,jpg,png | An enumeration. |
-| `output_quality` | integer | No | `"80"` | — | Quality of the output images, from 0 to 100. 100 is best quality, 0 is lowest quality. |
-| `seed` | integer | No | — | — | Set a seed for reproducibility. Random by default. |
-
----
-
 ## Realisitic Vision V3 Inpainting
 
 **Slug:** `realisitic-vision-v3-inpainting`
@@ -1840,41 +1099,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Cartoonify Cartoon Generator
-
-**Slug:** `cartoonify`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | Input image |
-| `seed` | integer | No | — | — | Random seed. Leave blank to randomize |
-
----
-
-## Flux Img-to-Img
-
-**Slug:** `flux-trained`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `main_face_image` | string | Yes | — | — | Upload an ID image for face generation |
-| `prompt` | string | No | `"portrait, color, cinematic"` | — | Enter a text prompt to guide image generation |
-| `negative_prompt` | string | No | `"bad quality, worst quality, text, signature, watermark, extra limbs, low resolution, partially rendered objects, deformed or partially rendered eyes, deformed, deformed eyeballs, cross-eyed, blurry"` | — | Enter a negative prompt to specify what to avoid in the image |
-| `width` | integer | No | `"896"` | — | Set the width of the generated image (256-1536 pixels) |
-| `height` | integer | No | `"1152"` | — | Set the height of the generated image (256-1536 pixels) |
-| `num_steps` | integer | No | `"20"` | — | Set the number of denoising steps (1-20) |
-| `start_step` | integer | No | `"1"` | — | Set the timestep to start inserting ID (0-4 recommended, 0 for highest fidelity, 4 for more editability) |
-| `guidance_scale` | number | No | `"4"` | — | Set the guidance scale for text prompt influence (1.0-10.0) |
-| `id_weight` | number | No | `"1"` | — | Set the weight of the ID image influence (0.0-3.0) |
-| `seed` | integer | No | — | — | Set a random seed for generation (leave blank or -1 for random) |
-| `true_cfg` | number | No | `"1"` | — | Set the Classifier-Free Guidance (CFG) scale. 1.0 uses standard CFG, while values >1.0 enable True CFG for more preci... |
-| `max_sequence_length` | integer | No | `"128"` | — | Set the max sequence length for prompt (T5), smaller is faster (128-512) |
-| `output_format` | string | No | `"webp"` | png,webp | An enumeration. |
-| `output_quality` | integer | No | `"80"` | — | Set the quality of the output image for jpg and webp (1-100) |
-| `num_outputs` | integer | No | `"1"` | — | Set the number of images to generate (1-4) |
-
----
-
 ## Real Esrgan - Face Enhancer
 
 **Slug:** `real-esrgan`
@@ -1884,66 +1108,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `image` | string | Yes | — | — | Input image |
 | `scale` | number | No | `"4"` | — | Factor to scale image by |
 | `face_enhance` | boolean | No | — | — | Run GFPGAN face enhancement along with upscaling |
-
----
-
-## Face Enhancer Fast
-
-**Slug:** `real-esrgan-a100`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | Input image |
-| `scale` | number | No | `"4"` | — | Factor to scale image by |
-| `face_enhance` | boolean | No | — | — | Run GFPGAN face enhancement along with upscaling |
-
----
-
-## Image Merger
-
-**Slug:** `image-merger`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_1` | string | Yes | — | — | — |
-| `image_1_strength` | number | No | `"1"` | — | The strength of the first image |
-| `image_2` | string | Yes | — | — | — |
-| `image_2_strength` | number | No | `"1"` | — | The strength of the second image |
-| `merge_mode` | string | No | `"full"` | full,left_right,top_bottom | An enumeration. |
-| `prompt` | string | No | `"a photo"` | — | A prompt to guide the image merging |
-| `negative_prompt` | string | No | `"ugly, broken, distorted"` | — | Things you do not want in the merged image |
-| `width` | integer | No | `"768"` | — | — |
-| `height` | integer | No | `"768"` | — | — |
-| `steps` | integer | No | `"20"` | — | — |
-| `control_image` | string | No | — | — | An optional image to use with control net to influence the merging |
-| `seed` | integer | No | — | — | Fix the random seed for reproducibility |
-| `upscale_2x` | boolean | No | — | — | — |
-| `upscale_steps` | integer | No | `"20"` | — | The number of steps per controlnet tile |
-| `animate` | boolean | No | — | — | Animate merging from one image to the other. Only the video is returned. |
-| `animate_frames` | integer | No | `"24"` | — | The number of frames to generate for the animation |
-| `return_temp_files` | boolean | No | — | — | Return any temporary files, such as preprocessed controlnet images. Useful for debugging. |
-
----
-
-## Image to Become
-
-**Slug:** `become-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | An image of a person to be converted |
-| `image_to_become` | string | Yes | — | — | Any image to convert the person to |
-| `prompt` | string | No | `"a person"` | — | — |
-| `negative_prompt` | string | No | — | — | Things you do not want in the image |
-| `number_of_images` | integer | No | `"2"` | — | Number of images to generate |
-| `denoising_strength` | number | No | `"1"` | — | How much of the original image of the person to keep. 1 is the complete destruction of the original image, 0 is the o... |
-| `prompt_strength` | number | No | `"2"` | — | Strength of the prompt. This is the CFG scale, higher numbers lead to stronger prompt, lower numbers will keep more o... |
-| `disable_safety_checker` | boolean | No | `"true"` | — | Disable safety checker for generated images |
-| `control_depth_strength` | number | No | `"0.8"` | — | Strength of depth controlnet. The bigger this is, the more controlnet affects the output. |
-| `instant_id_strength` | number | No | `"1"` | — | How strong the InstantID will be. |
-| `image_to_become_strength` | number | No | `"0.75"` | — | How strong the style will be applied |
-| `image_to_become_noise` | number | No | `"0.3"` | — | How much noise to add to the style image before processing. An alternative way of controlling stength. |
-| `seed` | integer | No | — | — | Fix the random seed for reproducibility |
 
 ---
 
@@ -2030,28 +1194,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Photomaker
-
-**Slug:** `photomaker-style`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `input_image` | string | Yes | — | — | The input image, for example a photo of your face. |
-| `input_image2` | string | No | — | — | Additional input image (optional) |
-| `input_image3` | string | No | — | — | Additional input image (optional) |
-| `input_image4` | string | No | — | — | Additional input image (optional) |
-| `prompt` | string | No | `"A photo of a person img"` | — | Prompt. Example: 'a photo of a man/woman img'. The phrase 'img' is the trigger word. |
-| `style_name` | string | No | `"(No style)"` | (No style),Cinematic,Disney Charactor,Digital Art,Photographic (Default),Fant... | An enumeration. |
-| `negative_prompt` | string | No | `"nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry"` | — | Negative Prompt. The negative prompt should NOT contain the trigger word. |
-| `num_steps` | integer | No | `"20"` | — | Number of sample steps |
-| `style_strength_ratio` | number | No | `"20"` | — | Style strength (%) |
-| `num_outputs` | integer | No | `"1"` | — | Number of output images |
-| `guidance_scale` | number | No | `"5"` | — | Guidance scale. A guidance scale of 1 corresponds to doing no classifier free guidance. |
-| `seed` | integer | No | — | — | Seed. Leave blank to use a random number |
-| `disable_safety_checker` | boolean | No | — | — | Disable safety checker for generated images. |
-
----
-
 ## Rembg - Remove Background
 
 **Slug:** `rembg`
@@ -2059,47 +1201,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
 | `image` | string | Yes | — | — | The software is licensed under the Apache License 2.0, which allows users to freely use, distribute, and modify the s... |
-
----
-
-## Face to Sticker
-
-**Slug:** `face-to-sticker`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | The initial image provided for processing or transformation. |
-| `prompt` | string | No | `"a person"` | — | The text input that guides the content or style of the generated image. |
-| `negative_prompt` | string | No | — | — | Specifies aspects that should be avoided or minimized in the output. |
-| `width` | integer | No | `"1024"` | — | Sets the width of the created image. |
-| `height` | integer | No | `"1024"` | — | Sets the height of the created image. |
-| `steps` | integer | No | `"20"` | — | Defines the number of processing steps for generating or transforming an image. |
-| `seed` | integer | No | — | — | Sets the starting point for the generation process to ensure reproducible results. |
-| `prompt_strength` | number | No | `"7"` | — | Adjusts how strongly the text prompt influences the final output. |
-| `instant_id_strength` | number | No | `"1"` | — | Controls the intensity of instant adaptations to generate identity or style-specific features. |
-| `ip_adapter_weight` | number | No | `"0.2"` | — | Affects how much influence an image-to-image transformation parameter has. |
-| `ip_adapter_noise` | number | No | `"0.5"` | — | Controls the amount of noise added when adapting an image to another style or form. |
-| `upscale` | boolean | No | — | — | Increases the resolution or size of an image. |
-| `upscale_steps` | integer | No | `"10"` | — | Determines the number of steps taken to increase the resolution of an image. |
-
----
-
-## SDXL-Lightning by ByteDance
-
-**Slug:** `sdxl-lightning-4step`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | No | `"A superhero smiling"` | — | Initial text or instructions provided to guide the generation process. |
-| `negative_prompt` | string | No | `"worst quality, low quality"` | — | Specifies words or phrases to exclude from generated content. |
-| `width` | integer | No | `"1024"` | — | Sets the width of the generated image or content. |
-| `height` | integer | No | `"1024"` | — | Sets the height of the generated image or content. |
-| `num_outputs` | integer | No | `"1"` | — | Determines how many different outputs are generated. |
-| `scheduler` | string | No | `"K_EULER"` | DDIM,DPMSolverMultistep,HeunDiscrete,KarrasDPM,K_EULER_ANCESTRAL,K_EULER,PNDM... | Manages the order and timing of processing tasks to improve efficiency. |
-| `num_inference_steps` | integer | No | `"4"` | — | Specifies the number of processing steps taken to generate a more accurate output. |
-| `guidance_scale` | number | No | `"0"` | — | Controls how much to follow the prompt versus generating creatively. |
-| `seed` | integer | No | — | — | A starting point for random number generation, ensuring reproducible results. |
-| `disable_safety_checker` | boolean | No | `"true"` | — | The disable_safety_checker input allows users to turn off the built-in safety mechanisms for potentially generating c... |
 
 ---
 
@@ -2212,30 +1313,5 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
 | `image` | string | Yes | — | — | Input image |
-
----
-
-## Face Analyzer by Eachlabs
-
-**Slug:** `1019-face-analyzer`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | It works with a photo of your face and provides information on age, race, and gender. To use a specific output, you c... |
-
----
-
-## Blip 2
-
-**Slug:** `blip-2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | An image is a visual representation that the model can analyze to produce descriptive or contextual insights. |
-| `caption` | boolean | No | — | — | Caption refers to a descriptive title or sentence that explains the content of an image. |
-| `question` | string | No | — | — | A question seeks specific information, which the model aims to answer. |
-| `context` | string | No | — | — | Context is the background information provided to help the model generate a more accurate response. |
-| `use_nucleus_sampling` | boolean | No | — | — | Use_nucleus_sampling, or top-p sampling, is a method that selects words based on their combined probability, ensuring... |
-| `temperature` | number | No | `"0.5"` | — | Temperature is a setting that influences how creative or conservative the model's output is; higher values make the o... |
 
 ---

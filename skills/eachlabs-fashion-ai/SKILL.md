@@ -25,24 +25,18 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 | Task | Model | Slug |
 |------|-------|------|
 | Fashion model generation | GPT Image v1.5 | `gpt-image-v1-5-text-to-image` |
-| Virtual try-on (best) | Kolors Virtual Try-On | `kling-v1-5-kolors-virtual-try-on` |
+| Virtual try-on (best) | Bria Virtual Try-On | `bria-virtual-try-on` |
 | Virtual try-on (alt) | IDM VTON | `idm-vton` |
 | Garment on model | Wan v2.6 Image-to-Image | `wan-v2-6-image-to-image` |
-| Model photoshoot | Product Photo to Modelshoot | `product-photo-to-modelshoot` |
-| Photoshoot styling | Nano Banana Pro Photoshoot | `nano-banana-pro-photoshoot` |
-| Face/look consistency | Omni Zero | `omni-zero` |
 | Character consistency | Ideogram Character | `ideogram-character` |
 | Photomaker | Photomaker | `photomaker` |
-| Photomaker Style | Photomaker Style | `photomaker-style` |
 | Avatar generation | Instant ID | `instant-id` |
 | Soul styling | Higgsfield AI Soul | `higgsfield-ai-soul` |
-| Become image | Become Image | `become-image` |
 
 ### Training
 
 | Task | Model | Slug |
 |------|-------|------|
-| Brand style training | Z Image Trainer | `z-image-trainer` |
 | Portrait LoRA | Flux LoRA Portrait Trainer | `flux-lora-portrait-trainer` |
 
 ### Video
@@ -55,7 +49,7 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 ## Prediction Flow
 
-1. **Check model** `GET https://api.eachlabs.ai/v1/model?slug=<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
+1. **Check model** `GET https://api.eachlabs.ai/v1/models/<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
 2. **POST** `https://api.eachlabs.ai/v1/prediction` with model slug, version `"0.0.1"`, and input matching the schema
 3. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until status is `"success"` or `"failed"`
 4. **Extract** output URL from response
@@ -135,22 +129,21 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   }'
 ```
 
-### Brand Style Training
+### Model Portrait Training
 
-Train a LoRA on your brand's visual style for consistent campaign imagery:
+Train a portrait LoRA on photos of one fashion model for a consistent face across a campaign:
 
 ```bash
 curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "z-image-trainer",
+    "model": "flux-lora-portrait-trainer",
     "version": "0.0.1",
     "input": {
-      "image_data_url": "https://example.com/brand-photos.zip",
-      "default_caption": "brand editorial fashion photography style",
-      "training_type": "style",
-      "steps": 1500
+      "images_data_url": "https://example.com/model-photos.zip",
+      "trigger_phrase": "brandmodel",
+      "steps": 1000
     }
   }'
 ```
