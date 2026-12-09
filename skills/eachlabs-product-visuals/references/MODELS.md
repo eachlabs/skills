@@ -2,83 +2,6 @@
 
 Complete parameter reference for e-commerce and product photography models. All models use version `0.0.1`.
 
-## Product Colors
-
-**Slug:** `product-colors`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `product_image` | string | Yes | — | — | — |
-| `aspect_ratio` | string | No | `"1:1"` | 21:9,1:1,4:3,3:2,2:3,5:4,4:5,3:4,16:9,9:16 | Aspect ratio for generated images. |
-
----
-
-## Food Photos
-
-**Slug:** `food-photos`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `food_image` | string | Yes | — | — | — |
-| `aspect_ratio` | string | No | `"1:1"` | 21:9,1:1,4:3,3:2,2:3,5:4,4:5,3:4,16:9,9:16 | Aspect ratio for generated images. |
-
----
-
-## Product Backround Remover
-
-**Slug:** `product-backround-remover`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `product_image` | string | Yes | — | — | — |
-
----
-
-## Product to Photoshoot
-
-**Slug:** `product-to-photoshoot`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `product_photo` | string | Yes | — | — | — |
-| `aspect_ratio` | string | No | `"1:1"` | 21:9,1:1,4:3,3:2,2:3,5:4,4:5,3:4,16:9,9:16 | — |
-
----
-
-## Product Photo Upscaler
-
-**Slug:** `product-photo-upscaler`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `product_image` | string | Yes | — | — | — |
-
----
-
-## Product Home View
-
-**Slug:** `product-home-view`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `home_product` | string | Yes | — | — | Home Product Image |
-| `aspect_ratio` | string | No | `"1:1"` | 21:9,1:1,4:3,3:2,2:3,5:4,4:5,3:4,16:9,9:16 | — |
-
----
-
-## Product Photo to Modelshoot
-
-**Slug:** `product-photo-to-modelshoot`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `product` | string | Yes | — | — | Product image |
-| `product_name` | string | Yes | — | — | Product name |
-| `aspect_ratio` | string | No | `"1:1"` | 21:9,1:1,4:3,3:2,2:3,5:4,4:5,3:4,16:9,9:16 | — |
-| `model_gender` | string | Yes | `"female"` | male,female | — |
-
----
-
 ## Bria | Product Shot
 
 **Slug:** `bria-product-shot`
@@ -193,25 +116,5 @@ Complete parameter reference for e-commerce and product photography models. All 
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
 | `image` | string | Yes | — | — | The software is licensed under the Apache License 2.0, which allows users to freely use, distribute, and modify the s... |
-
----
-
-## Eachlabs Product Arc Shot | v1
-
-**Slug:** `eachlabs-product-arc-shot-v1`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | — |
-
----
-
-## Eachlabs Product Zoom In v1
-
-**Slug:** `eachlabs-product-zoom-in-v1`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | — |
 
 ---

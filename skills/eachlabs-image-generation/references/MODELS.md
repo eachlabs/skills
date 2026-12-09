@@ -55,26 +55,6 @@ Complete parameter reference for all image generation models. All models use ver
 
 ---
 
-## Flux 2 | Klein | 4B | Text to Image
-
-**Slug:** `flux-2-klein-4b-text-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to generate an image from. |
-| `negative_prompt` | string | No | — | — | Negative prompt for classifier-free guidance. Describes what to avoid in the image. |
-| `guidance_scale` | number | No | `"5"` | — | Guidance scale for classifier-free guidance. |
-| `seed` | integer | No | — | — | The seed to use for the generation. If not provided, a random seed will be used. |
-| `num_inference_steps` | integer | No | `"4"` | — | The number of inference steps to perform. |
-| `image_size` | string | No | `"landscape_4_3"` | square_hd,square,portrait_4_3,portrait_16_9,landscape_4_3,landscape_16_9 | The size of the image to generate. |
-| `num_images` | integer | No | `"1"` | — | The number of images to generate. |
-| `acceleration` | string | No | `"regular"` | none,regular,high | The acceleration level to use for image generation. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI. |
-| `enable_safety_checker` | boolean | No | `"True"` | — | If set to true, the safety checker will be enabled. |
-| `output_format` | string | No | `"png"` | jpeg,png,webp | The format of the generated image. |
-
----
-
 ## P image | Text to Image
 
 **Slug:** `p-image-text-to-image`
@@ -167,7 +147,7 @@ Complete parameter reference for all image generation models. All models use ver
 |-----------|------|----------|---------|----------------------|-------------|
 | `prompt` | string | Yes | — | — | Text description of the desired image. Supports quoted in-image text for precise rendering. |
 
-GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understanding, improved compositional consistency, more physically accurate lighting, and enhanced fine-detail rendering. Dynamic token-based pricing: text in $5/M, image in $10/M, text out $40/M, image out $30/M. Typical runtime ~40s. Additional GPT Image family parameters (`image_size`, `background`, `quality`, `num_images`, `output_format`, `sync_mode`) may be available — resolve the live schema via `GET /v1/model?slug=gpt-image-v2-text-to-image` before using them. See the dedicated `gpt-image-v2` skill for full details.
+GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understanding, improved compositional consistency, more physically accurate lighting, and enhanced fine-detail rendering. Dynamic token-based pricing: text in $5/M, image in $10/M, text out $40/M, image out $30/M. Typical runtime ~40s. Additional GPT Image family parameters (`image_size`, `background`, `quality`, `num_images`, `output_format`, `sync_mode`) may be available — resolve the live schema via `GET /v1/models/gpt-image-v2-text-to-image` before using them. See the dedicated `gpt-image-v2` skill for full details.
 
 ---
 
@@ -448,30 +428,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 
 ---
 
-## Bria v1 | Text to Image | Fast
-
-**Slug:** `bria-v1-text-to-image-fast`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt you would like to use to generate images. Bria currently supports prompts in English only. |
-| `model_version` | string | Yes | `"2.3"` | 2.3 | The model version you would like to use in the request. |
-| `num_results` | integer | No | `"4"` | — | How many images you would like to generate. |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,2:3,3:2,,3:4,4:3,4:5,5:4,9:16,16:9 | The aspect ratio of the image. |
-| `seed` | integer | No | — | — | You can choose whether you want your generated result to be random or predictable. You can recreate the same result i... |
-| `steps_num` | integer | No | `"8"` | — | The number of iterations the model goes through to refine the generated image. This parameter is optional. |
-| `medium` | string | No | — | photography,art | Which medium should be included in your generated images. This parameter is optional. |
-| `prompt_enhancement` | boolean | No | `"false"` | — | When set to true, enhances the provided prompt by generating additional, more descriptive variations, resulting in mo... |
-| `enhance_image` | boolean | No | `"false"` | — | When set to true, generates images with richer details, sharper textures, and enhanced clarity. Slightly increases ge... |
-| `prompt_content_moderation` | boolean | No | `"true"` | — | When enabled (default: true), the input prompt is scanned for NSFW or ethically restricted terms before image generat... |
-| `content_moderation` | boolean | No | `"false"` | — | When enabled, applies content moderation to both input visuals and generated outputs. Processing stops at the first i... |
-| `ip_signal` | boolean | No | `"false"` | — | Flags prompts with potential IP content. If detected, a warning will be included in the response. |
-| `image_prompt_mode` | string | No | `"regular"` | regular,style_only | regular: Uses the image’s content, style elements, and color palette to guide generation. style_only: Uses the image’... |
-| `image_prompt_urls` | array | No | — | — | A list of URLs of images that should be used as guidance. The images can be of different aspect ratios. Accepted form... |
-| `image_prompt_scale` | number | No | `"1"` | — | The impact of the provided image on the generated results. A value between 0.0 (no impact) and 1.0 (full impact). |
-
----
-
 ## Bria v1 | Text to Image | Base
 
 **Slug:** `bria-v1-text-to-image-base`
@@ -495,20 +451,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 | `image_prompt_urls` | array | No | — | — | A list of URLs of images that should be used as guidance. The images can be of different aspect ratios. Accepted form... |
 | `image_prompt_scale` | number | No | `"1"` | — | The impact of the provided image on the generated results. A value between 0.0 (no impact) and 1.0 (full impact). |
 | `prompt_enhancement` | boolean | No | `"false"` | — | When set to true, enhances the provided prompt by generating additional, more descriptive variations, resulting in mo... |
-
----
-
-## Reve | Text to Image
-
-**Slug:** `reve-text-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text description of the desired image. |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16,3:2,2:3,4:3,3:4,1:1 | The desired aspect ratio of the generated image. |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | No | `"png"` | png,jpeg,webp | Output format for the generated image. |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
 
 ---
 
@@ -543,25 +485,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 | `image_size` | string | No | `"square_hd"` | square_hd,square,portrait_4_3,portrait_16_9,landscape_4_3,landscape_16_9 | The size of the generated image. Can use preset names like 'square', 'landscape_16_9', etc., or specific dimensions. ... |
 | `enable_prompt_expansion` | boolean | No | `"True"` | — | Whether to enable prompt rewriting using LLM. Improves results for short prompts but increases processing time. |
 | `seed` | integer | No | — | — | Random seed for reproducibility. If None, a random seed is chosen. |
-
----
-
-## Tencent | Flux | Srpo | Text to Image
-
-**Slug:** `tencent-flux-srpo-text-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to generate an image from. |
-| `image_size` | string | No | `"landscape_4_3"` | square_hd,square,portrait_4_3,portrait_16_9,landscape_4_3,landscape_16_9 | The size of the generated image. |
-| `num_inference_steps` | integer | No | `"28"` | — | The number of inference steps to perform. |
-| `seed` | string | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-| `guidance_scale` | number | No | `"4.5"` | — | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when lo... |
-| `sync_mode` | boolean | No | `"False"` | — | If set to true, the function will wait for the image to be generated and uploaded before returning the response. This... |
-| `num_images` | integer | No | `"1"` | — | The number of images to generate. |
-| `enable_safety_checker` | boolean | No | `"True"` | — | If set to true, the safety checker will be enabled. |
-| `output_format` | string | No | `"jpeg"` | jpeg,png | The format of the generated image. |
-| `acceleration` | string | No | `"none"` | none,regular,high | The speed of the generation. The higher the speed, the faster the generation. |
 
 ---
 
@@ -667,51 +590,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 
 ---
 
-## ByteDance Dreamina 3.1 | Text to Image
-
-**Slug:** `dreamina-3-1`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | No | — | — | Text prompt for image generation |
-| `enhance_prompt` | boolean | No | `"True"` | — | Enable text expansion for better results with short prompts |
-| `aspect_ratio` | string | No | `"16:9"` | 1:1,4:3,3:4,3:2,2:3,16:9,9:16,21:9,9:21,custom | An enumeration. |
-| `resolution` | string | No | `"2K"` | 1K,2K | An enumeration. |
-| `width` | integer | No | `"1328"` | — | Image width (only used when aspect_ratio is 'custom') |
-| `height` | integer | No | `"1328"` | — | Image height (only used when aspect_ratio is 'custom') |
-| `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-
----
-
-## Qwen Image
-
-**Slug:** `qwen-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Prompt for generated image |
-| `aspect_ratio` | string | No | `"16:9"` | 1:1,16:9,9:16,4:3,3:4 | An enumeration. |
-| `go_fast` | boolean | No | `"True"` | — | Run faster predictions with additional optimizations. |
-| `num_inference_steps` | integer | No | `"50"` | — | Number of denoising steps. Recommended range is 28-50, and lower number of steps produce lower quality outputs, faster. |
-| `guidance` | number | No | `"4"` | — | Guidance for generated image. Lower values can give more realistic images. Good values to try are 2, 2.5, 3 and 3.5 |
-| `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-| `output_format` | string | No | `"webp"` | webp,jpg,png | An enumeration. |
-| `output_quality` | integer | No | `"80"` | — | Quality when saving the output images, from 0 to 100. 100 is best quality, 0 is lowest quality. Not relevant for .png... |
-| `disable_safety_checker` | boolean | No | — | — | Disable safety checker for generated images. |
-
----
-
-## Logo Generator
-
-**Slug:** `logo-generator`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,16:9,9:16,4:3,3:4,3:2,2:3,4:5,5:4,2:1,1:2 | An enumeration. |
-
----
-
 ## Seedream V3 | Text to Image
 
 **Slug:** `seedream-v3-text-to-image`
@@ -807,49 +685,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 
 ---
 
-## Imagen 3 | Fast
-
-**Slug:** `imagen-3-fast`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Text prompt for image generation |
-| `negative_prompt` | string | No | — | — | Text prompt for what to discourage in the generated images |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,9:16,16:9,3:4,4:3 | An enumeration. |
-| `safety_filter_level` | string | No | `"block_medium_and_above"` | block_low_and_above,block_medium_and_above,block_only_high | An enumeration. |
-
----
-
-## Imagen 3
-
-**Slug:** `imagen-3`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Text prompt for image generation |
-| `negative_prompt` | string | No | — | — | Text prompt for what to discourage in the generated images |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,9:16,16:9,3:4,4:3 | An enumeration. |
-| `safety_filter_level` | string | No | `"block_medium_and_above"` | block_low_and_above,block_medium_and_above,block_only_high | An enumeration. |
-
----
-
-## Photon
-
-**Slug:** `photon`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Text prompt for image generation |
-| `aspect_ratio` | string | No | `"16:9"` | 1:1,3:4,4:3,9:16,16:9,9:21,21:9 | An enumeration. |
-| `image_reference_url` | string | No | — | — | URL of a reference image to guide generation |
-| `image_reference_weight` | number | No | `"0.85"` | — | Weight of the reference image. Larger values will make the reference image have a stronger influence on the generated... |
-| `style_reference_url` | string | No | — | — | URL of a style reference image |
-| `style_reference_weight` | number | No | `"0.85"` | — | Weight of the style reference image |
-| `character_reference_url` | string | No | — | — | URL of a character reference image |
-| `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-
----
-
 ## Sana by Nvidia
 
 **Slug:** `sana`
@@ -864,33 +699,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 | `guidance_scale` | number | No | `"5"` | — | Classifier-free guidance scale |
 | `pag_guidance_scale` | number | No | `"2"` | — | PAG Guidance scale |
 | `seed` | integer | No | — | — | Random seed. Leave blank to randomize the seed |
-
----
-
-## Omni Zero Couple
-
-**Slug:** `omni-zero-couples`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `base_image` | string | Yes | — | — | Base image for the model |
-| `base_image_strength` | number | No | `"0.2"` | — | Base image strength for the model |
-| `style_image` | string | Yes | — | — | Style image for the model |
-| `style_image_strength` | number | No | `"1"` | — | Style image strength for the model |
-| `identity_image_1` | string | Yes | — | — | First identity image for the model |
-| `identity_image_strength_1` | number | No | `"1"` | — | First identity image strength for the model |
-| `identity_image_2` | string | Yes | — | — | Second identity image for the model |
-| `identity_image_strength_2` | number | No | `"1"` | — | Second identity image strength for the model |
-| `seed` | integer | No | `"-1"` | — | Random seed for the model. Use -1 for random |
-| `prompt` | string | No | `"Cinematic still photo of a couple. emotional, harmonious, vignette, 4k epic detailed, shot on kodak, 35mm photo, sharp focus, high budget, cinemascope, moody, epic, gorgeous, film grain, grainy"` | — | Prompt for the model |
-| `negative_prompt` | string | No | `"anime, cartoon, graphic, (blur, blurry, bokeh), text, painting, crayon, graphite, abstract, glitch, deformed, mutated, ugly, disfigured"` | — | Negative prompt for the model |
-| `guidance_scale` | number | No | `"3"` | — | Guidance scale for the model |
-| `number_of_images` | integer | No | `"1"` | — | Number of images to generate |
-| `number_of_steps` | integer | No | `"10"` | — | Number of steps for the model |
-| `depth_image` | string | No | — | — | Depth image for the model |
-| `depth_image_strength` | number | No | `"0.2"` | — | Depth image strength for the model |
-| `mask_guidance_start` | number | No | `"0"` | — | Mask guidance start value |
-| `mask_guidance_end` | number | No | `"1"` | — | Mask guidance end value |
 
 ---
 
@@ -1101,24 +909,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 | `scheduler` | string | No | `"K_EULER_ANCESTRAL"` | DDIM,DPMSolverMultistep,HeunDiscrete,K_EULER_ANCESTRAL,K_EULER,PNDM | Scheduler controls the method and order in which the image generation process is carried out. |
 | `use_karras_sigmas` | boolean | No | — | — | Use_karras_sigmas is an option to improve image quality by using a specialized technique. |
 | `seed` | integer | No | — | — | Seed is a number used to initialize the random number generator, helping to reproduce the same output. |
-
----
-
-## Kandinsky 2 Image Generation
-
-**Slug:** `kandinsky-2-2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | `"A moss covered astronaut with a black background"` | — | Input prompt |
-| `negative_prompt` | string | No | — | — | Specify things to not see in the output |
-| `width` | integer | No | `"512"` | 384,512,576,640,704,768,960,1024,1152,1280,1536,1792,2048 | An enumeration. |
-| `height` | integer | No | `"512"` | 384,512,576,640,704,768,960,1024,1152,1280,1536,1792,2048 | An enumeration. |
-| `num_inference_steps` | integer | No | `"75"` | — | Number of denoising steps |
-| `num_inference_steps_prior` | integer | No | `"25"` | — | Number of denoising steps for priors |
-| `num_outputs` | integer | No | `"1"` | — | Number of images to output. |
-| `seed` | integer | No | — | — | Random seed. Leave blank to randomize the seed |
-| `output_format` | string | No | `"webp"` | webp,jpeg,png | An enumeration. |
 
 ---
 

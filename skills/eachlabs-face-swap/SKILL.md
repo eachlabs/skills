@@ -8,7 +8,7 @@ metadata:
 
 # EachLabs Face Swap
 
-Swap faces between images and videos using the EachLabs Predictions API.
+Swap faces between images using the EachLabs Predictions API.
 
 ## Authentication
 
@@ -25,7 +25,6 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 | AI Face Swap V1 | `aifaceswap-face-swap` | Image face swap |
 | Eachlabs Face Swap | `each-faceswap-v1` | Image face swap |
 | Face Swap (legacy) | `face-swap-new` | Image face swap |
-| Faceswap Video | `faceswap-video` | Video face swap |
 
 ## Examples
 
@@ -39,8 +38,8 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "model": "aifaceswap-face-swap",
     "version": "0.0.1",
     "input": {
-      "target_image": "https://example.com/target-photo.jpg",
-      "swap_image": "https://example.com/source-face.jpg"
+      "source_image": "https://example.com/target-photo.jpg",
+      "face_image": "https://example.com/source-face.jpg"
     }
   }'
 ```
@@ -55,24 +54,8 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "model": "each-faceswap-v1",
     "version": "0.0.1",
     "input": {
-      "target_image": "https://example.com/target-photo.jpg",
-      "swap_image": "https://example.com/source-face.jpg"
-    }
-  }'
-```
-
-### Video Face Swap
-
-```bash
-curl -X POST https://api.eachlabs.ai/v1/prediction \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: $EACHLABS_API_KEY" \
-  -d '{
-    "model": "faceswap-video",
-    "version": "0.0.1",
-    "input": {
-      "target_video": "https://example.com/target-video.mp4",
-      "swap_image": "https://example.com/source-face.jpg"
+      "source_image": "https://example.com/source-face.jpg",
+      "target_image_gif_or_video": "https://example.com/target-photo.jpg"
     }
   }'
 ```
@@ -101,7 +84,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
 
 ## Prediction Flow
 
-1. **Check model** `GET https://api.eachlabs.ai/v1/model?slug=<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
+1. **Check model** `GET https://api.eachlabs.ai/v1/models/<slug>` — validates the model exists and returns the `request_schema` with exact input parameters. Always do this before creating a prediction to ensure correct inputs.
 2. **POST** `https://api.eachlabs.ai/v1/prediction` with model slug, version `"0.0.1"`, and input matching the schema
 3. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until status is `"success"` or `"failed"`
 4. **Extract** the output image URL from the response

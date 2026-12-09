@@ -2,16 +2,6 @@
 
 Complete parameter reference for fashion and virtual try-on models. All models use version `0.0.1`.
 
-## Nano Banana Pro - Photoshoot
-
-**Slug:** `nano-banana-pro-photoshoot`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `person` | string | Yes | — | — | — |
-
----
-
 ## Higgsfield AI Soul
 
 **Slug:** `higgsfield-ai-soul`
@@ -31,65 +21,6 @@ Complete parameter reference for fashion and virtual try-on models. All models u
 
 ---
 
-## Kling 1.5 | Kolors Virtual Try On
-
-**Slug:** `kling-v1-5-kolors-virtual-try-on`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `human_image_url` | string | Yes | — | — | Url for the human image. |
-| `garment_image_url` | string | Yes | — | — | Url to the garment image. |
-
----
-
-## Omni Zero
-
-**Slug:** `omni-zero`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `seed` | integer | No | `"42"` | — | Random seed for the model |
-| `model` | string | No | `"omni-zero"` | omni-zero,omni-zero-realism | An enumeration. |
-| `prompt` | string | No | `"A person"` | — | Prompt for the model |
-| `negative_prompt` | string | No | `"blurry, out of focus"` | — | Negative prompt for the model |
-| `guidance_scale` | number | No | `"3"` | — | Guidance scale for the model |
-| `number_of_images` | integer | No | `"1"` | — | Number of images to generate |
-| `number_of_steps` | integer | No | `"10"` | — | Number of steps for the model |
-| `image` | string | No | — | — | Base image for the model |
-| `image_strength` | number | No | `"0.15"` | — | Base image strength for the model |
-| `composition_image` | string | No | — | — | Composition image for the model |
-| `composition_strength` | number | No | `"1"` | — | Composition image strength for the model |
-| `style_image` | string | Yes | — | — | Style image for the model |
-| `style_strength` | number | No | `"1"` | — | Style image strength for the model |
-| `identity_image` | string | Yes | — | — | Identity image for the model |
-| `identity_strength` | number | No | `"1"` | — | Identity image strength for the model |
-| `depth_image` | string | No | — | — | Depth image for the model |
-| `depth_strength` | number | No | `"0.5"` | — | Depth image strength for the model, if not supplied the composition image will be used for depth |
-
----
-
-## Image to Become
-
-**Slug:** `become-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | An image of a person to be converted |
-| `image_to_become` | string | Yes | — | — | Any image to convert the person to |
-| `prompt` | string | No | `"a person"` | — | — |
-| `negative_prompt` | string | No | — | — | Things you do not want in the image |
-| `number_of_images` | integer | No | `"2"` | — | Number of images to generate |
-| `denoising_strength` | number | No | `"1"` | — | How much of the original image of the person to keep. 1 is the complete destruction of the original image, 0 is the o... |
-| `prompt_strength` | number | No | `"2"` | — | Strength of the prompt. This is the CFG scale, higher numbers lead to stronger prompt, lower numbers will keep more o... |
-| `disable_safety_checker` | boolean | No | `"true"` | — | Disable safety checker for generated images |
-| `control_depth_strength` | number | No | `"0.8"` | — | Strength of depth controlnet. The bigger this is, the more controlnet affects the output. |
-| `instant_id_strength` | number | No | `"1"` | — | How strong the InstantID will be. |
-| `image_to_become_strength` | number | No | `"0.75"` | — | How strong the style will be applied |
-| `image_to_become_noise` | number | No | `"0.3"` | — | How much noise to add to the style image before processing. An alternative way of controlling stength. |
-| `seed` | integer | No | — | — | Fix the random seed for reproducibility |
-
----
-
 ## IDM VTON
 
 **Slug:** `idm-vton`
@@ -106,28 +37,6 @@ Complete parameter reference for fashion and virtual try-on models. All models u
 | `mask_only` | boolean | No | — | — | Return only the mask |
 | `steps` | integer | No | `"30"` | — | — |
 | `seed` | integer | No | `"42"` | — | — |
-
----
-
-## Photomaker
-
-**Slug:** `photomaker-style`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `input_image` | string | Yes | — | — | The input image, for example a photo of your face. |
-| `input_image2` | string | No | — | — | Additional input image (optional) |
-| `input_image3` | string | No | — | — | Additional input image (optional) |
-| `input_image4` | string | No | — | — | Additional input image (optional) |
-| `prompt` | string | No | `"A photo of a person img"` | — | Prompt. Example: 'a photo of a man/woman img'. The phrase 'img' is the trigger word. |
-| `style_name` | string | No | `"(No style)"` | (No style),Cinematic,Disney Charactor,Digital Art,Photographic (Default),Fant... | An enumeration. |
-| `negative_prompt` | string | No | `"nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry"` | — | Negative Prompt. The negative prompt should NOT contain the trigger word. |
-| `num_steps` | integer | No | `"20"` | — | Number of sample steps |
-| `style_strength_ratio` | number | No | `"20"` | — | Style strength (%) |
-| `num_outputs` | integer | No | `"1"` | — | Number of output images |
-| `guidance_scale` | number | No | `"5"` | — | Guidance scale. A guidance scale of 1 corresponds to doing no classifier free guidance. |
-| `seed` | integer | No | — | — | Seed. Leave blank to use a random number |
-| `disable_safety_checker` | boolean | No | — | — | Disable safety checker for generated images. |
 
 ---
 
@@ -203,20 +112,6 @@ Complete parameter reference for fashion and virtual try-on models. All models u
 | `guidance_scale` | number | No | `"5"` | — | Guidance scale. A guidance scale of 1 corresponds to doing no classifier free guidance. |
 | `seed` | integer | No | — | — | Seed. Leave blank to use a random number |
 | `disable_safety_checker` | boolean | No | — | — | Disable safety checker for generated images. |
-
----
-
-## Z Image | Trainer
-
-**Slug:** `z-image-trainer`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_data_url` | string | Yes | — | — | URL to zip archive with images of a consistent style. Try to use at least 10 images, although more is better. The zip... |
-| `steps` | integer | No | `"1000"` | — | Total number of training steps. |
-| `learning_rate` | number | No | `"0.0001"` | — | Learning rate applied to trainable parameters. |
-| `default_caption` | string | No | — | — | Default caption to use when caption files are missing. If None, missing captions will cause an error. |
-| `training_type` | string | No | `"balanced"` | content,style,balanced | Type of training to perform. Use 'content' to focus on the content of the images, 'style' to focus on the style of th... |
 
 ---
 

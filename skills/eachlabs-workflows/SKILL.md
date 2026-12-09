@@ -160,8 +160,8 @@ Follow these and a workflow runs on the first try:
 | `choice` | Evaluate a condition and run `condition_met_branch` or `default_branch` |
 | `pass` | Return a fixed `result` |
 
-HTTP requests and Python code are not step types. They run as model steps through
-`eachlabs-http-step` (below) and `eachlabs-python-step` (private beta).
+HTTP requests and custom code are not step types. They run as model steps through
+`eachlabs-http-step` (below); for custom code, call your own HTTPS endpoint.
 
 ### Model Steps
 
@@ -392,23 +392,6 @@ times, about 10 seconds apart. With a `webhook_secret`, each delivery carries
 `<X-Webhook-Timestamp>.<raw body>` keyed with the secret. Compare against the whole header value,
 `sha256=` prefix included, and hash the raw request bytes, not re-serialized JSON
 ([Verifying Webhook Signatures](https://docs.eachlabs.ai/api/webhooks/verifying-signatures)).
-
-## Workflow Builder via each::sense
-
-You can also build workflows using natural language via the each::sense workflow endpoint:
-
-```bash
-curl -X POST https://eachsense-agent.core.eachlabs.run/workflow \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: $EACHLABS_API_KEY" \
-  -d '{
-    "message": "Create a workflow that generates an image and then upscales it",
-    "stream": true,
-    "session_id": "my-session"
-  }'
-```
-
-To update an existing workflow, include `workflow_id` and `version_id`.
 
 ## Example Workflow References
 

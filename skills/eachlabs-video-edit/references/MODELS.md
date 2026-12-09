@@ -4,25 +4,6 @@ Complete parameter reference for all video editing models. All models use versio
 
 ---
 
-## Motion | Fast
-
-**Slug:** `motion-fast`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `video_url` | string | Yes | — | — | URL of the input video. |
-| `image_url` | string | Yes | — | — | URL of the input image. If the input image does not match the chosen aspect ratio, it is resized and center cropped. |
-| `resolution` | string | No | `"480p"` | 480p,580p,720p | Resolution of the generated video (480p, 580p, or 720p). |
-| `seed` | integer | No | — | — | Random seed for reproducibility. If None, a random seed is chosen. |
-| `num_inference_steps` | integer | No | `"20"` | — | Number of inference steps for sampling. Higher values give better quality but take longer. |
-| `enable_safety_checker` | boolean | No | `"False"` | — | If set to true, input data will be checked for safety before processing. |
-| `shift` | number | No | `"5"` | — | Shift value for the video. Must be between 1.0 and 10.0. |
-| `video_quality` | string | No | `"high"` | low,medium,high,maximum | The quality of the output video. Higher quality means better visual quality but larger file size. |
-| `video_write_mode` | string | No | `"balanced"` | fast,balanced,small | The write mode of the output video. Faster write mode means faster results but larger file size, balanced write mode ... |
-| `use_turbo` | boolean | No | `"false"` | — | If true, applies quality enhancement for faster generation with improved quality. When enabled, parameters are automa... |
-
----
-
 ## Infinitalk | Video to Video
 
 **Slug:** `infinitalk-video-to-video`
@@ -266,72 +247,6 @@ Complete parameter reference for all video editing models. All models use versio
 
 ---
 
-## Luma Dream Machine | Ray 2 | Video Reframe
-
-**Slug:** `luma-dream-machine-ray-2-video-reframe`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `video_url` | string | Yes | — | — | URL of the input video to reframe |
-| `aspect_ratio` | string | No | `"9:16"` | 1:1,16:9,9:16,4:3,3:4,21:9,9:21 | The aspect ratio of the reframed video |
-| `image_url` | string | No | — | — | Optional URL of the first frame image for reframing |
-| `grid_position_x` | integer | No | — | — | X position of the grid for reframing |
-| `grid_position_y` | integer | No | — | — | Y position of the grid for reframing |
-| `prompt` | string | No | — | — | Optional prompt for reframing |
-| `x_end` | integer | No | — | — | End X coordinate for reframing |
-| `x_start` | integer | No | — | — | Start X coordinate for reframing |
-| `y_end` | integer | No | — | — | End Y coordinate for reframing |
-| `y_start` | integer | No | — | — | Start Y coordinate for reframing |
-
----
-
-## Luma Dream Machine | Ray 2 Flash | Video Reframe
-
-**Slug:** `luma-dream-machine-ray-2-flash-video-reframe`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `y_start` | integer | No | — | — | Start Y coordinate for reframing |
-| `video_url` | string | Yes | — | — | URL of the input video to reframe |
-| `aspect_ratio` | string | No | `"9:16"` | 1:1,16:9,9:16,4:3,3:4,21:9,9:21 | Possible enum values |
-| `image_url` | string | No | — | — | Optional URL of the first frame image for reframing |
-| `grid_position_x` | integer | No | — | — | X position of the grid for reframing |
-| `grid_position_y` | integer | No | — | — | Y position of the grid for reframing |
-| `prompt` | string | No | — | — | Optional prompt for reframing |
-| `x_end` | integer | No | — | — | End X coordinate for reframing |
-| `x_start` | integer | No | — | — | Start X coordinate for reframing |
-| `y_end` | integer | No | — | — | End Y coordinate for reframing |
-
----
-
-## Faceswap | Video
-
-**Slug:** `faceswap-video`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `face_image_url` | string | Yes | — | — | — |
-| `target_video_url` | string | Yes | — | — | — |
-
----
-
-## MMAudio | V2
-
-**Slug:** `mm-audio-v-2`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `video_url` | string | Yes | — | — | The URL of the video to generate the audio for. |
-| `prompt` | string | Yes | — | — | The prompt to generate the audio for. |
-| `negative_prompt` | string | No | — | — | The negative prompt to generate the audio for |
-| `seed` | integer | No | — | — | — |
-| `num_steps` | integer | No | `"25"` | — | The number of steps to generate the audio for. |
-| `duration` | integer | No | `"8"` | — | — |
-| `cfg_strength` | number | No | `"4.5"` | — | The strength of Classifier Free Guidance. |
-| `mask_away_clip` | boolean | No | — | — | Whether to mask away the clip. |
-
----
-
 ## PixVerse | Lip Sync
 
 **Slug:** `pixverse-lip-sync`
@@ -342,23 +257,6 @@ Complete parameter reference for all video editing models. All models use versio
 | `audio_url` | string | No | — | — | Audio Url . Max 30 second |
 | `speaker` | string | No | — | {"auto":{"title":"auto","audio":""},"1":{"title":"Emily","audio":"https://sto... | — |
 | `speaker_content` | string | No | — | — | — |
-
----
-
-## PixVerse v4.5 | Extend
-
-**Slug:** `pixverse-v4-5-extend`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `video_url` | string | Yes | — | — | — |
-| `prompt` | string | Yes | — | — | — |
-| `quality` | string | Yes | `"720p"` | 360p,540p,720p,1080p | — |
-| `duration` | integer | Yes | `"5"` | 5,8 | — |
-| `seed` | integer | No | — | — | — |
-| `style` | string | No | — | anime,3d_animation,clay,comic,cyberpunk | — |
-| `negative_prompt` | string | No | — | — | — |
-| `motion_mode` | string | No | `"normal"` | normal,fast | — |
 
 ---
 
@@ -375,17 +273,5 @@ Complete parameter reference for all video editing models. All models use versio
 | `num_steps` | integer | No | `"25"` | — | Number of inference steps |
 | `cfg_strength` | number | No | `"4.5"` | — | Guidance strength (CFG) |
 | `seed` | integer | No | — | — | Seed |
-
----
-
-## Audio Based Lip Synchronization
-
-**Slug:** `video-retalking`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `face` | string | Yes | — | — | An image with a face |
-| `input_audio` | string | Yes | — | — | Input audio file. |
-| `audio_duration` | number | Yes | `"30"` | — | The total length of the audio file to be processed or analyzed. |
 
 ---

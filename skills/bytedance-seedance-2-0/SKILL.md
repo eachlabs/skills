@@ -39,7 +39,7 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai/da
 
 ## Prediction Flow
 
-1. **(Recommended) Check schema** — `GET https://api.eachlabs.ai/v1/model?slug=bytedance-seedance-2-0-text-to-video-fast` (or the i2v slug).
+1. **(Recommended) Check schema** — `GET https://api.eachlabs.ai/v1/models/bytedance-seedance-2-0-text-to-video-fast` (or the i2v slug).
 2. **POST** `https://api.eachlabs.ai/v1/prediction` with `model`, `version: "0.0.1"`, and `input`.
 3. **Poll** `GET https://api.eachlabs.ai/v1/prediction/{id}` until `status` is `"success"` or `"error"`, or use a webhook.
 4. **Extract** the video URL from `output` (string).
@@ -189,7 +189,7 @@ Error body: `{ "status": "error", "message": "...", "details": "..." }`
 
 - **No arbitrary URL loading**: `image_url` / `end_image_url` must point to your own HTTPS-reachable storage (S3, GCS, CDN). Do not forward user-pasted URLs without validation.
 - **No third-party API tokens**: never forward provider tokens through `input` — authentication is exclusively via the EachLabs API key.
-- **Validate before calling**: resolve the live `request_schema` via `GET /v1/model?slug=<slug>` before constructing `input`.
+- **Validate before calling**: resolve the live `request_schema` via `GET /v1/models/<slug>` before constructing `input`.
 
 ## Parameter Reference
 

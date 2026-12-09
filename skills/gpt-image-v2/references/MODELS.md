@@ -2,7 +2,7 @@
 
 Both models use API version `0.0.1` and are served from `POST https://api.eachlabs.ai/v1/prediction`.
 
-> **Schema note:** The public `llms.txt` for both slugs lists only `prompt` (and `image_url` for edit) as documented, with the request body otherwise open. Fetch the live `request_schema` via `GET https://api.eachlabs.ai/v1/model?slug=<slug>` before building `input` — additional tunables (size, quality, background, output format, number of images) are available and follow the GPT Image family pattern (see v1.5 for the existing superset). Only pass parameters that appear in the live schema.
+> **Schema note:** The public `llms.txt` for both slugs lists only `prompt` (and `image_url` for edit) as documented, with the request body otherwise open. Fetch the live `request_schema` via `GET https://api.eachlabs.ai/v1/models/<slug>` before building `input` — additional tunables (size, quality, background, output format, number of images) are available and follow the GPT Image family pattern (see v1.5 for the existing superset). Only pass parameters that appear in the live schema.
 
 ---
 
