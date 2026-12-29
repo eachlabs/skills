@@ -24,7 +24,7 @@ Two model slugs:
 - Brand-consistent product photography with legible labels and logos.
 - Instruction-following edits that must preserve the subject and layout of a reference image.
 
-For a wider model comparison (Flux, Seedream, Imagen, etc.) see `eachlabs-image-generation`. For other edit models see `eachlabs-image-edit`.
+For a wider model comparison (Flux, Seedream, Gemini, etc.) see `eachlabs-image-generation`. For other edit models see `eachlabs-image-edit`.
 
 ## Authentication
 
@@ -69,7 +69,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "version": "0.0.1",
     "input": {
       "prompt": "Replace the background with a sunlit loft interior while keeping the product label and angle identical",
-      "image_url": "https://your-cdn.example.com/product.jpg"
+      "image_urls": ["https://your-cdn.example.com/product.jpg"]
     }
   }'
 ```
@@ -117,7 +117,7 @@ Both models use **dynamic token-based pricing**:
 
 If the token breakdown is unavailable, EachLabs falls back to a "medium 1024×1024 equivalent" rate.
 
-> `gpt-image-v2-edit` always processes reference images at high fidelity, so image-input tokens (and cost) run noticeably higher than with `gpt-image-v1-5-edit` or Nano Banana. Prefer downscaling references to 1024px on the long edge before upload unless you need high detail.
+> `gpt-image-v2-edit` always processes reference images at high fidelity, so image-input tokens (and cost) run noticeably higher than with Nano Banana. Prefer downscaling references to 1024px on the long edge before upload unless you need high detail.
 
 ## Prompt Tips
 
@@ -148,7 +148,7 @@ Error body: `{ "status": "error", "message": "...", "details": "..." }`
 
 ## Security Constraints
 
-- **No arbitrary URL loading**: `image_url` must point to your own HTTPS-reachable storage (S3, GCS, CDN). Do not forward user-pasted URLs without validation.
+- **No arbitrary URL loading**: `image_urls` must point to your own HTTPS-reachable storage (S3, GCS, CDN). Do not forward user-pasted URLs without validation.
 - **No third-party API tokens**: never forward OpenAI / Anthropic / HF tokens through `input` — authentication is exclusively via the EachLabs API key.
 - **Validate before calling**: always resolve the live `request_schema` via `GET /v1/models/<slug>` before constructing `input`. The schema is the source of truth.
 

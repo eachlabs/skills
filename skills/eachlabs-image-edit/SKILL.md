@@ -32,7 +32,7 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 | Flux 2 Edit | `flux-2-edit` | Standard Flux editing |
 | Flux 2 LoRA Edit | `flux-2-lora-edit` | LoRA-powered editing |
 | XAI Grok Imagine Edit | `xai-grok-imagine-image-edit` | Creative edits |
-| GPT Image v1.5 Edit | `gpt-image-v1-5-edit` | High quality (up to 10 images) |
+| GPT Image v2.6 Edit | `gpt-image-v2-6-sunburst-edit` | High quality (up to 16 images) |
 | GPT Image v2 Edit | `gpt-image-v2-edit` | Highest-fidelity OpenAI edit, reference-faithful, strong in-image text |
 | Bytedance Seedream v4.5 Edit | `bytedance-seedream-v4-5-edit` | Bytedance latest |
 | Gemini 3 Pro Image Edit | `gemini-3-pro-image-preview-edit` | Google editing |
@@ -67,9 +67,7 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 | Model | Slug | Best For |
 |-------|------|----------|
 | Topaz Image Upscale | `topaz-upscale-image` | Best quality upscale |
-| Flux Vision Upscaler | `flux-vision-upscaler` | AI upscaling |
 | Recraft Clarity Upscale | `recraft-clarity-upscale` | Clarity enhancement |
-| CCSR Upscaler | `ccsr` | Detail restoration |
 | Eachlabs Pro Upscaler | `eachlabs-image-upscaler-pro-v1` | Pro upscaling |
 | Real ESRGAN | `real-esrgan` | Face enhancement |
 | GFPGAN | `gfpgan` | Face restoration |
@@ -119,14 +117,6 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 | Bria Virtual Try-On | `bria-virtual-try-on` | Best virtual try-on |
 | IDM VTON | `idm-vton` | Virtual try-on |
 
-### Image Reframing
-
-| Model | Slug | Best For |
-|-------|------|----------|
-| Luma Photon Reframe | `luma-photon-reframe-image` | Image reframing |
-| Luma Photon Flash Reframe | `luma-photon-flash-reframe-image` | Fast reframing |
-| Luma Reframe Image | `reframe-image` | Dream Machine reframe |
-
 ### Reference-Based Generation
 
 | Model | Slug | Best For |
@@ -150,7 +140,6 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| Hunyuan 3D V2.1 | `hunyuan-3d-v2-1` | Latest 3D generation |
 | Hunyuan 3D V2 | `hunyuan-3d-v2` | 3D model generation |
 
 ### Image Analysis
@@ -204,7 +193,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "model": "rembg-enhance",
     "version": "0.0.1",
     "input": {
-      "image_url": "https://example.com/photo.jpg"
+      "image": "https://example.com/photo.jpg"
     }
   }'
 ```
@@ -265,10 +254,10 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "hunyuan-3d-v2-1",
+    "model": "hunyuan-3d-v2",
     "version": "0.0.1",
     "input": {
-      "image_url": "https://example.com/object.jpg"
+      "input_image_url": "https://example.com/object.jpg"
     }
   }'
 ```

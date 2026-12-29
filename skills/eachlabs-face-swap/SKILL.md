@@ -60,7 +60,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   }'
 ```
 
-### Alternative: Using GPT Image v1.5 Edit
+### Alternative: Using GPT Image v2.6 Edit
 
 For prompt-based face replacement:
 
@@ -69,7 +69,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "gpt-image-v1-5-edit",
+    "model": "gpt-image-v2-6-sunburst-edit",
     "version": "0.0.1",
     "input": {
       "prompt": "Replace the face in image 1 with the face from image 2. Keep the same pose, lighting, and expression. Maintain natural skin tone and seamless blending.",

@@ -100,27 +100,10 @@ Complete parameter reference for all voice and audio models. All models use vers
 | `audio_url` | string | Yes | — | — | URL of the audio file to transcribe. Supported formats: mp3, mp4, mpeg, mpga, m4a, wav or webm. |
 | `task` | string | No | `"transcribe"` | transcribe, translate | Task to perform on the audio file. Either transcribe or translate. |
 | `language` | string | No | — | af,am,ar,as,az,ba,be,bg,bn,bo,br,bs,ca,cs,cy,da,de,el,en,es,et,eu,fa,fi,fo,fr... | Language of the audio file. If translate is selected as the task, the audio will be translated to English, regardless... |
-| `chunk_level` | string | No | `"segment"` | — | Level of the chunks to return. |
-| `max_segment_len` | integer | No | `"29"` | — | Maximum speech segment duration in seconds before splitting. |
+| `chunk_level` | string | No | `"segment"` | segment | Level of the chunks to return. The provider rejects `word`. |
+| `max_segment_len` | integer | No | `"29"` | 10 or more | Maximum speech segment duration in seconds before splitting. |
 | `merge_chunks` | boolean | No | `"True"` | — | Whether to merge consecutive chunks. When enabled, chunks are merged if their combined duration does not exceed max_s... |
 | `version` | string | No | `"3"` | — | Version of the model to use. All of the models are the Whisper large variant. |
-
----
-
-## Whisper Diarization
-
-**Slug:** `whisper-diarization`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `file_string` | string | No | — | — | Either provide: Base64 encoded audio file, |
-| `file_url` | string | No | — | — | Or provide: A direct audio file URL |
-| `file` | string | Yes | — | — | Or an audio file |
-| `group_segments` | boolean | No | `"True"` | — | Group segments of same speaker shorter apart than 2 seconds |
-| `num_speakers` | integer | No | `"2"` | — | Number of speakers, leave empty to autodetect. |
-| `translate` | boolean | No | `"false"` | — | Translate the speech into English. |
-| `language` | string | No | `"en"` | — | Language of the spoken words as a language code like 'en'. Leave empty to auto detect language. |
-| `prompt` | string | No | — | — | Vocabulary: provide names, acronyms and loanwords in a list. Use punctuation for best accuracy. |
 
 ---
 
@@ -151,24 +134,8 @@ Complete parameter reference for all voice and audio models. All models use vers
 | `audio_url` | string | Yes | — | — | URL of the audio file to transcribe. Supported formats: mp3, mp4, mpeg, mpga, m4a, wav or webm. |
 | `task` | string | No | `"transcribe"` | transcribe,translate | Task to perform on the audio file. Either transcribe or translate. |
 | `language` | string | No | — | af,am,ar,as,az,ba,be,bg,bn,bo,br,bs,ca,cs,cy,da,de,el,en,es,et,eu,fa,fi,fo,fr... | Language of the audio file. If translate is selected as the task, the audio will be translated to English, regardless... |
-| `chunk_level` | string | No | `"segment"` | — | Level of the chunks to return. |
+| `chunk_level` | string | No | `"segment"` | segment | Level of the chunks to return. The provider rejects `word`. |
 | `version` | string | No | `"3"` | — | Version of the model to use. All of the models are the Whisper large variant. |
-
----
-
-## Incredibly Fast Whisper
-
-**Slug:** `incredibly-fast-whisper`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `audio` | string | Yes | `"https://storage.googleapis.com/magicpoint/inputs/fast-whisper-input.wav"` | — | Audio refers to the sound or recording that is being analyzed or processed. |
-| `task` | string | No | `"transcribe"` | transcribe | Task defines the specific operation or activity the model is required to perform on the input audio. |
-| `language` | string | No | `"None"` | None,afrikaans,amharic,arabic,azerbaijani,belarusian,bosnian,breton,bulgarian... | Language refers to the specific language in which the input audio is provided. |
-| `batch_size` | integer | No | `"24"` | — | Batch size is the number of samples processed together in one iteration. |
-| `timestamp` | string | No | `"chunk"` | chunk,word | Timestamp denotes the specific time at which an event occurs in the audio. |
-| `diarise_audio` | boolean | No | — | — | Diarise audio involves splitting a conversation into segments based on who is speaking. |
-| `hf_token` | string | No | — | — | HF token is a special key used to authenticate and access resources on the Hugging Face platform. |
 
 ---
 

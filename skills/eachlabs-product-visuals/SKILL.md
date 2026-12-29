@@ -31,8 +31,8 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 | Task | Model | Slug |
 |------|-------|------|
-| Product photography | GPT Image v1.5 | `gpt-image-v1-5-text-to-image` |
-| Background replacement | GPT Image v1.5 Edit | `gpt-image-v1-5-edit` |
+| Product photography | GPT Image v2.6 | `gpt-image-v2-6-sunburst-text-to-image` |
+| Background replacement | GPT Image v2.6 Edit | `gpt-image-v2-6-sunburst-edit` |
 | Product editing | Flux 2 Turbo Edit | `flux-2-turbo-edit` |
 | Multi-angle views | Qwen Image Edit | `qwen-image-edit-2511-multiple-angles` |
 | Background removal | Rembg Enhance | `rembg-enhance` |
@@ -57,7 +57,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "gpt-image-v1-5-edit",
+    "model": "gpt-image-v2-6-sunburst-edit",
     "version": "0.0.1",
     "input": {
       "prompt": "Place this product on a clean white background with soft studio lighting and subtle shadows",
@@ -75,7 +75,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "gpt-image-v1-5-edit",
+    "model": "gpt-image-v2-6-sunburst-edit",
     "version": "0.0.1",
     "input": {
       "prompt": "Place this coffee mug on a cozy wooden desk in a modern home office with warm morning light, lifestyle photography",
@@ -112,7 +112,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "gpt-image-v1-5-edit",
+    "model": "gpt-image-v2-6-sunburst-edit",
     "version": "0.0.1",
     "input": {
       "prompt": "Remove the background from this product image",
@@ -136,7 +136,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
       "image_url": "https://example.com/product-studio.jpg",
       "prompt": "Slow cinematic camera rotation around the product with dramatic studio lighting",
       "duration": "5",
-      "resolution": "1080p"
+      "quality": "1080p"
     }
   }'
 ```

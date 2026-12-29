@@ -123,19 +123,24 @@ Complete parameter reference for all image generation models. All models use ver
 
 ---
 
-## GPT Image | v1.5 | Text to Image
+## GPT Image v2.6 | Text to Image
 
-**Slug:** `gpt-image-v1-5-text-to-image`
+**Slug:** `gpt-image-v2-6-sunburst-text-to-image`
 
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt for image generation |
-| `image_size` | string | No | `"1024x1024"` | 1024x1024,1536x1024,1024x1536 | Aspect ratio for the generated image |
-| `background` | string | No | `"auto"` | auto,transparent,opaque | Background for the generated image |
-| `quality` | string | No | `"high"` | low,medium,high | Quality for the generated image |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | No | `"png"` | jpeg,png,webp | Output format for the images |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
+| `aspect_ratio` | string | No | — | 1:1,3:2,2:3,4:3,3:4,16:9,9:16,21:9,4:5,5:4,2:1,1:2,3:1,1:3,auto | Frame aspect ratio for GIF output. Defaults to 1:1. Ignored for other formats. |
+| `background` | string | No | `"auto"` | opaque,transparent,auto | Background behavior. 'transparent' requires output_format 'png' or 'webp'. |
+| `complexity` | string | No | — | low,medium,high | How much the model plans before rendering. Higher complexity can add latency. Defaults to 'high' when omitted; no separate fee. |
+| `frame_count` | integer | No | — | — | Number of animation frames for GIF output. More frames means a smaller frame size. Ignored for other formats. |
+| `frame_duration_ms` | integer | No | — | — | Display time per frame in milliseconds for GIF output. Ignored for other formats. |
+| `moderation` | string | No | `"auto"` | low,auto | Content moderation level. Requests always use 'auto' (standard filtering); 'low' is accepted for compatibility but not applied. |
+| `num_images` | integer | No | `1` | — | Number of images to generate (1-10). |
+| `output_compression` | integer | No | — | — | Compression level (0-100) for 'jpeg' and 'webp' output. Ignored for 'png'. |
+| `output_format` | string | No | `"png"` | jpeg,png,webp,gif | Output image format. 'jpeg' is faster than 'png'; 'png' or 'webp' required for transparent backgrounds. 'gif' returns an animated GIF (set aspect_ratio,... |
+| `prompt` | string | Yes | — | — | Text prompt describing the desired image. Max 32000 characters. |
+| `quality` | string | No | `"auto"` | low,medium,high,xhigh,max,auto | Output image quality. 'low' for fast drafts, 'medium'/'high' for final assets, 'xhigh'/'max' for maximum detail at higher cost and latency. |
+| `size` | string | No | `"1024x1024"` | 1024x1024,1536x1024,1024x1536,2048x2048,2048x1152,3840x2160,2160x3840,auto,custom | Output image resolution. Standard 1K options: 1024x1024 (square), 1536x1024 (landscape), 1024x1536 (portrait). 2K: 2048x2048, 2048x1152. 4K: 3840x2160,... |
 
 ---
 
@@ -561,20 +566,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 
 ---
 
-## Imagen 4 | Preview
-
-**Slug:** `imagen4-preview`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text prompt describing what you want to see |
-| `negative_prompt` | string | No | — | — | A description of what to discourage in the generated images |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,16:9,9:16,3:4,4:3 | The aspect ratio of the generated image |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate (1-4) |
-| `seed` | string | No | — | — | Random seed for reproducible generation |
-
----
-
 ## Nano Banana
 
 **Slug:** `nano-banana`
@@ -587,33 +578,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 | `output_format` | string | No | `"png"` | jpeg,png | Output format for the images |
 | `sync_mode` | boolean | No | `"false"` | — | If True, the media will be returned as a data URI and the output data won't be available in the request history. |
 | `limit_generations` | boolean | No | `"True"` | — | Experimental parameter to limit the number of generations from each round of prompting to 1. Set to True to to disreg... |
-
----
-
-## Seedream V3 | Text to Image
-
-**Slug:** `seedream-v3-text-to-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text prompt used to generate the image |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,3:4,4:3,16:9,9:16,2:3,3:2,21:9 | The aspect ratio of the generated image |
-| `guidance_scale` | number | No | `"2.5"` | — | Controls how closely the output image aligns with the input prompt. Higher values mean stronger prompt correlation. |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `seed` | integer | No | — | — | Random seed to control the stochasticity of image generation. |
-
----
-
-## Imagen 4 | Fast
-
-**Slug:** `imagen-4-fast`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Text prompt for image generation |
-| `aspect_ratio` | string | No | `"1:1"` | 1:1,9:16,16:9,3:4,4:3 | An enumeration. |
-| `safety_filter_level` | string | No | `"block_only_high"` | block_low_and_above,block_medium_and_above,block_only_high | An enumeration. |
-| `output_format` | string | No | `"jpg"` | jpg,png | An enumeration. |
 
 ---
 
@@ -631,22 +595,6 @@ GPT Image v2 delivers higher fidelity than v1.5 with stronger prompt understandi
 | `mask` | string | No | — | — | A black and white image. Black pixels are inpainted, white pixels are preserved. The mask will be resized to match th... |
 | `style_type` | string | No | `"None"` | None,Auto,General,Realistic,Design | An enumeration. |
 | `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-
----
-
-## GPT-1 | Image Generation
-
-**Slug:** `openai-image-generation`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `output_format` | string | No | `"jpeg"` | png,jpeg,webp | — |
-| `output_compression` | integer | No | — | — | — |
-| `prompt` | string | Yes | — | — | — |
-| `number_of_images` | integer | No | `"1"` | — | — |
-| `quality` | string | No | `"auto"` | auto,high,medium,low | — |
-| `background` | string | No | `"auto"` | auto,transparent,opaque | — |
-| `image_size` | string | No | `"auto"` | auto,1024x1024,1536x1024,1024x1536 | — |
 
 ---
 
