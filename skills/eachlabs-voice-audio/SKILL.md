@@ -1,6 +1,6 @@
 ---
 name: eachlabs-voice-audio
-description: Text-to-speech, speech-to-text, voice conversion, and audio processing using EachLabs AI models. Supports Gemini TTS, Deepgram and Whisper transcription with diarization, and RVC voice conversion. Use when the user needs TTS, transcription, or voice conversion.
+description: Text-to-speech, speech-to-text, voice conversion, and audio processing using EachLabs AI models. Supports Gemini TTS, Deepgram transcription with diarization, Whisper transcription, and RVC voice conversion. Use when the user needs TTS, transcription, or voice conversion.
 metadata:
   author: eachlabs
   version: "1.0"
@@ -33,12 +33,10 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| Deepgram Nova-3 | `deepgram-nova-3-speech-to-text` | Best quality transcription |
-| Wizper with Timestamp | `wizper-with-timestamp` | Timestamped transcription |
+| Deepgram Nova-3 | `deepgram-nova-3-speech-to-text` | Best quality transcription, speaker labels, word timestamps |
+| Wizper with Timestamp | `wizper-with-timestamp` | Segment timestamps |
 | Wizper | `wizper` | Basic transcription |
 | Whisper | `whisper` | Open-source transcription |
-| Whisper Diarization | `whisper-diarization` | Speaker identification |
-| Incredibly Fast Whisper | `incredibly-fast-whisper` | Fastest transcription |
 
 ### Voice Conversion & Cloning
 
@@ -116,23 +114,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   }'
 ```
 
-### Speaker Diarization with Whisper
-
-```bash
-curl -X POST https://api.eachlabs.ai/v1/prediction \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: $EACHLABS_API_KEY" \
-  -d '{
-    "model": "whisper-diarization",
-    "version": "0.0.1",
-    "input": {
-      "file_url": "https://example.com/meeting.mp3",
-      "num_speakers": 3,
-      "language": "en",
-      "group_segments": true
-    }
-  }'
-```
+Send `chunk_level` as `segment`: the provider rejects `word`. `max_segment_len` is 10 or more. For word timestamps or speaker labels, use `deepgram-nova-3-speech-to-text`.
 
 ### Voice Conversion with RVC v2
 

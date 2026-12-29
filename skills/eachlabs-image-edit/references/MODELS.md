@@ -154,21 +154,25 @@ Complete parameter reference for all image editing models. All models use versio
 
 ---
 
-## GPT Image | v1.5 | Edit
+## GPT Image v2.6 | Edit
 
-**Slug:** `gpt-image-v1-5-edit`
+**Slug:** `gpt-image-v2-6-sunburst-edit`
 
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt for image generation |
-| `image_urls` | array | Yes | — | — | The URLs of the images to use as a reference for the generation. |
-| `image_size` | string | No | `"1024x1024"` | 1024x1024,1536x1024,1024x1536 | Aspect ratio for the generated image |
-| `background` | string | No | `"auto"` | auto,transparent,opaque | Background for the generated image |
-| `quality` | string | No | `"high"` | low,medium,high | Quality for the generated image |
-| `input_fidelity` | string | No | `"high"` | low,high | Input fidelity for the generated image |
-| `num_images` | integer | No | `"1"` | — | Number of images to generate |
-| `output_format` | string | No | `"png"` | jpeg,png,webp | Output format for the images |
-| `sync_mode` | boolean | No | `"False"` | — | If `True`, the media will be returned as a data URI and the output data won't be available in the request history. |
+| `aspect_ratio` | string | No | — | 1:1,3:2,2:3,4:3,3:4,16:9,9:16,21:9,4:5,5:4,2:1,1:2,3:1,1:3,auto | Frame aspect ratio for GIF output. Defaults to 1:1. Ignored for other formats. |
+| `background` | string | No | `"auto"` | opaque,transparent,auto | Background behavior. 'transparent' requires output_format 'png' or 'webp'. |
+| `complexity` | string | No | — | low,medium,high | How much the model plans before rendering. Higher complexity can add latency. Defaults to 'high' when omitted; no separate fee. |
+| `frame_count` | integer | No | — | — | Number of animation frames for GIF output. More frames means a smaller frame size. Ignored for other formats. |
+| `frame_duration_ms` | integer | No | — | — | Display time per frame in milliseconds for GIF output. Ignored for other formats. |
+| `image_size` | string | No | `"1024x1024"` | 1024x1024,1536x1024,1024x1536,2048x2048,2048x1152,3840x2160,2160x3840,auto,custom | Output image resolution. Standard 1K options: 1024x1024 (square), 1536x1024 (landscape), 1024x1536 (portrait). 2K: 2048x2048, 2048x1152. 4K: 3840x2160,... |
+| `image_urls` | array | Yes | — | — | URLs of source images to edit (up to 16). |
+| `moderation` | string | No | `"auto"` | low,auto | Content moderation level. Requests always use 'auto' (standard filtering); 'low' is accepted for compatibility but not applied. |
+| `num_images` | integer | No | `1` | — | Number of images to generate (1-10). |
+| `output_compression` | integer | No | — | — | Compression level (0-100) for 'jpeg' and 'webp' output. Ignored for 'png'. |
+| `output_format` | string | No | `"png"` | jpeg,png,webp,gif | Output image format. 'jpeg' is faster than 'png'; 'png' or 'webp' required for transparent backgrounds. 'gif' returns an animated GIF (set aspect_ratio,... |
+| `prompt` | string | Yes | — | — | Text prompt describing the desired image edit. Max 32000 characters. |
+| `quality` | string | No | `"auto"` | low,medium,high,xhigh,max,auto | Output image quality. 'low' for fast drafts, 'medium'/'high' for final assets, 'xhigh'/'max' for maximum detail at higher cost and latency. |
 
 ---
 
@@ -415,22 +419,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Flux Vision Upscaler
-
-**Slug:** `flux-vision-upscaler`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | The URL of the image to upscale. |
-| `upscale_factor` | number | No | `"2"` | — | The upscale factor (1-4x). |
-| `seed` | string | No | — | — | The seed to use for the upscale. If not provided, a random seed will be used. |
-| `creativity` | number | No | `"0.3"` | — | The creativity of the model. The higher the creativity, the more the model will deviate from the original. Refers to ... |
-| `guidance` | number | No | `"1"` | — | CFG/guidance scale (0-20). Controls how closely the model follows the guidance. |
-| `steps` | integer | No | `"20"` | — | Number of inference steps (4-50). |
-| `enable_safety_checker` | boolean | No | `"True"` | — | Whether to enable the safety checker. |
-
----
-
 ## Topaz | Image Upscale
 
 **Slug:** `topaz-upscale-image`
@@ -467,42 +455,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | `output_format` | string | No | `"png"` | jpeg,png | The format of the generated image. |
 | `negative_prompt` | string | No | ` ` | — | The negative prompt for the generation |
 | `acceleration` | string | No | `"regular"` | none, regular | Acceleration level for image generation. Options: 'none', 'regular'. Higher acceleration increases speed. 'regular' b... |
-
----
-
-## Luma Photon | Reframe Image
-
-**Slug:** `luma-photon-reframe-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of the input image to reframe |
-| `aspect_ratio` | string | Yes | `"16:9"` | 1:1,16:9,9:16,4:3,3:4,21:9,9:21 | The aspect ratio of the reframed image |
-| `prompt` | string | No | — | — | Optional prompt for reframing |
-| `grid_position_x` | integer | No | — | — | X position of the grid for reframing |
-| `grid_position_y` | integer | No | — | — | Y position of the grid for reframing |
-| `x_end` | integer | No | — | — | End X coordinate for reframing |
-| `x_start` | integer | No | — | — | Start X coordinate for reframing |
-| `y_end` | integer | No | — | — | End Y coordinate for reframing |
-| `y_start` | integer | No | — | — | Start Y coordinate for reframing |
-
----
-
-## Luma Photon | Flash | Reframe Image
-
-**Slug:** `luma-photon-flash-reframe-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | URL of the input image to reframe |
-| `aspect_ratio` | string | Yes | `"16:9"` | 1:1,16:9,9:16,4:3,3:4,21:9,9:21 | The aspect ratio of the reframed image |
-| `prompt` | string | No | — | — | Optional prompt for reframing |
-| `grid_position_x` | integer | No | — | — | X position of the grid for reframing |
-| `grid_position_y` | integer | No | — | — | Y position of the grid for reframing |
-| `x_end` | integer | No | — | — | End X coordinate for reframing |
-| `x_start` | integer | No | — | — | Start X coordinate for reframing |
-| `y_end` | integer | No | — | — | End Y coordinate for reframing |
-| `y_start` | integer | No | — | — | Start Y coordinate for reframing |
 
 ---
 
@@ -732,48 +684,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 
 ---
 
-## Luma Dream Machine | Reframe Image
-
-**Slug:** `reframe-image`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image` | string | Yes | — | — | The image to reframe |
-| `aspect_ratio` | string | No | `"16:9"` | 1:1,3:4,4:3,9:16,16:9,9:21,21:9 | An enumeration. |
-| `prompt` | string | No | — | — | A prompt to guide the reframing generation |
-| `model` | string | No | `"photon-flash-1"` | photon-flash-1,photon-1 | An enumeration. |
-| `grid_position_x` | integer | No | — | — | The x position of the input in the grid, in pixels. Controls horizontal positioning of the source within the target o... |
-| `grid_position_y` | integer | No | — | — | The y position of the input in the grid, in pixels. Controls vertical positioning of the source within the target out... |
-| `x_start` | integer | No | — | — | The x start of the crop bounds, in pixels. Defines the left boundary where your source will be placed in the output f... |
-| `x_end` | integer | No | — | — | The x end of the crop bounds, in pixels. Defines the right boundary where your source will be placed in the output fr... |
-| `y_start` | integer | No | — | — | The y start of the crop bounds, in pixels. Defines the top boundary where your source will be placed in the output fr... |
-| `y_end` | integer | No | — | — | The y end of the crop bounds, in pixels. Defines the bottom boundary where your source will be placed in the output f... |
-| `image_url` | string | No | — | — | URL of the image to reframe |
-
----
-
-## CCSR Upscaler
-
-**Slug:** `ccsr`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | — |
-| `scale` | number | No | `"2"` | — | — |
-| `tile_diffusion` | string | No | `"none"` | none,mix,gaussian | — |
-| `tile_diffusion_size` | integer | No | `"1024"` | — | — |
-| `tile_diffusion_stride` | integer | No | — | — | — |
-| `tile_vae` | boolean | No | — | — | — |
-| `tile_vae_decoder_size` | integer | No | `"226"` | — | — |
-| `tile_vae_encoder_size` | integer | No | `"1024"` | — | — |
-| `steps` | integer | No | `"50"` | — | Higher the number the better the quality and longer it will take to generate |
-| `t_max` | number | No | `"0.6667"` | — | — |
-| `t_min` | number | No | `"0.3333"` | — | — |
-| `color_fix_type` | string | No | `"adain"` | none,wavelet,adain | — |
-| `seed` | integer | No | — | — | — |
-
----
-
 ## Hairstyle Changer
 
 **Slug:** `change-haircut`
@@ -900,37 +810,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
 | `image_url` | string | Yes | — | — | — |
-
----
-
-## GPT-1 | Image Edit
-
-**Slug:** `openai-image-edit`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `image_url_1` | string | Yes | — | — | — |
-| `mask_url` | string | No | — | — | — |
-| `image_url_2` | string | No | — | — | — |
-| `image_url_3` | string | No | — | — | — |
-| `number_of_images` | integer | No | `"1"` | — | — |
-| `quality` | string | No | `"auto"` | auto,high,medium,low | — |
-| `background` | string | No | `"auto"` | auto,transparent,opaque | — |
-| `image_size` | string | No | `"auto"` | auto,1024x1024,1536x1024,1024x1536 | — |
-| `image_url_4` | string | No | — | — | — |
-| `image_url_5` | string | No | — | — | — |
-| `image_url_6` | string | No | — | — | — |
-| `image_url_7` | string | No | — | — | — |
-| `image_url_8` | string | No | — | — | — |
-| `image_url_9` | string | No | — | — | — |
-| `image_url_10` | string | No | — | — | — |
-| `image_url_11` | string | No | — | — | — |
-| `image_url_12` | string | No | — | — | — |
-| `image_url_13` | string | No | — | — | — |
-| `image_url_14` | string | No | — | — | — |
-| `image_url_15` | string | No | — | — | — |
-| `image_url_16` | string | No | — | — | — |
 
 ---
 
@@ -1258,21 +1137,6 @@ GPT Image v2 edit delivers higher fidelity than v1.5 with stronger instruction-f
 ---
 
 # Image To 3D
-
----
-
-## Hunyuan 3D V2.1
-
-**Slug:** `hunyuan-3d-v2-1`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `input_image_url` | string | Yes | — | — | URL of image to use while generating the 3D model. |
-| `seed` | integer | No | — | — | The same seed and the same prompt given to the same version of the model will output the same image every time. |
-| `num_inference_steps` | integer | No | `"50"` | — | Number of inference steps to perform. |
-| `guidance_scale` | number | No | `"7.5"` | — | Guidance scale for the model. |
-| `octree_resolution` | integer | No | `"256"` | — | Octree resolution for the model. |
-| `textured_mesh` | boolean | No | `"false"` | — | If set true, textured mesh will be generated and the price charged would be 3 times that of white mesh. |
 
 ---
 

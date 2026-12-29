@@ -31,7 +31,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "version": "0.0.1",
     "input": {
       "prompt": "A golden retriever running through a meadow at sunset, cinematic slow motion",
-      "resolution": "720p",
+      "quality": "720p",
       "duration": "5",
       "aspect_ratio": "16:9"
     }
@@ -58,10 +58,7 @@ Poll until `status` is `"success"` or `"failed"`. The output video URL is in the
 | Seedance 2.0 Fast | `bytedance-seedance-2-0-text-to-video-fast` | Native synchronized audio, 4–15s, 480p/720p |
 | Wan v2.6 | `wan-v2-6-text-to-video` | Long/narrative content |
 | Kling v2.6 Pro | `kling-v2-6-pro-text-to-video` | Motion control |
-| Pika v2.2 | `pika-v2-2-text-to-video` | Stylized, effects |
 | Minimax Hailuo V2.3 Pro | `minimax-hailuo-v2-3-pro-text-to-video` | High fidelity |
-| Sora 2 Pro | `sora-2-text-to-video-pro` | Premium quality |
-| Veo 3 | `veo-3` | Google's best quality |
 | Veo 3.1 | `veo3-1-text-to-video` | Latest Google model |
 
 ### Image-to-Video
@@ -78,7 +75,6 @@ Poll until `status` is `"success"` or `"failed"`. The output video URL is in the
 | Kling O1 | `kling-o1-image-to-video` | Latest Kling model |
 | Pika v2.2 I2V | `pika-v2-2-image-to-video` | Effects |
 | Minimax Hailuo V2.3 Pro | `minimax-hailuo-v2-3-pro-image-to-video` | High fidelity |
-| Sora 2 I2V | `sora-2-image-to-video` | Premium quality |
 | Veo 3.1 I2V | `veo3-1-image-to-video` | Google's latest |
 | Runway Gen4 Turbo | `gen4-turbo` | Fast, film quality |
 | Veed Fabric 1.0 | `veed-fabric-1-0` | Social media |
@@ -155,7 +151,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
       "first_image_url": "https://example.com/start.jpg",
       "end_image_url": "https://example.com/end.jpg",
       "duration": "5",
-      "resolution": "720p"
+      "quality": "720p"
     }
   }'
 ```

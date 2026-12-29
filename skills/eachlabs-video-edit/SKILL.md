@@ -40,7 +40,6 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 | Model | Slug | Best For |
 |-------|------|----------|
-| Runway Gen4 Aleph | `runway-gen4-aleph` | Video transformation |
 | Kling O1 Video Edit | `kling-o1-video-to-video-edit` | AI video editing |
 | Kling O1 V2V Reference | `kling-o1-video-to-video-reference` | Reference-based edit |
 | Wan v2.2 Animate Move | `wan-v2-2-14b-animate-move` | Motion animation |

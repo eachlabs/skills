@@ -62,8 +62,8 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "model": "mureka-generate-song",
     "version": "0.0.1",
     "input": {
-      "prompt": "An upbeat indie pop song about summer road trips with catchy chorus",
-      "duration": 120
+      "prompt": "Upbeat indie pop, bright guitars, catchy chorus",
+      "lyrics": "[Verse]\nWindows down, the summer sun is high\nMiles of open road beneath the sky\n[Chorus]\nDrive with me until the morning light"
     }
   }'
 ```
@@ -78,6 +78,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "model": "mureka-generate-instrumental",
     "version": "0.0.1",
     "input": {
+      "model": "auto",
       "prompt": "Lo-fi hip hop beat with jazzy piano chords and vinyl crackle, relaxing study music"
     }
   }'
@@ -108,8 +109,10 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "model": "mureka-create-podcast",
     "version": "0.0.1",
     "input": {
-      "prompt": "A 5-minute podcast discussion about the future of AI in music production",
-      "speakers": ["Luna", "Jake"]
+      "conversations": [
+        {"voice": "Luna", "text": "Welcome back. Today we talk about AI in music production."},
+        {"voice": "Jake", "text": "It changes how a first demo gets made. Let us start there."}
+      ]
     }
   }'
 ```
@@ -141,7 +144,8 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "version": "0.0.1",
     "input": {
       "upload_audio_id": "<upload-id-from-step-1>",
-      "prompt": "Continue with an energetic guitar solo bridge"
+      "lyrics": "[Bridge]\nTurn it up and let the guitars ring",
+      "extend_at": 60000
     }
   }'
 ```

@@ -108,21 +108,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~120s. See the dedi
 
 ---
 
-## Pika | v2.2 | Text to Video
-
-**Slug:** `pika-v2-2-text-to-video`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `seed` | integer | No | — | — | The seed for the random number generator |
-| `negative_prompt` | string | No | `"ugly, bad, terrible"` | — | A negative prompt to guide the model |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16,1:1,4:5,5:4,3:2,2:3 | The aspect ratio of the generated video |
-| `resolution` | string | No | `"720p"` | 1080p,720p | The resolution of the generated video |
-| `duration` | integer | No | `"5"` | 5,10 | The duration of the generated video in seconds |
-
----
-
 ## Minimax Hailuo V2.3 | Pro | Text to Video
 
 **Slug:** `minimax-hailuo-v2-3-pro-text-to-video`
@@ -194,31 +179,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~120s. See the dedi
 | `auto_fix` | boolean | No | `"True"` | — | Whether to automatically attempt to fix prompts that fail content policy or other validation checks by rewriting them |
 | `resolution` | string | No | `"720p"` | 720p,1080p | The resolution of the generated video |
 | `generate_audio` | boolean | No | `"True"` | — | Whether to generate audio for the video. If false, %33 less credits will be used. |
-
----
-
-## Sora 2 | Text to Video | Pro
-
-**Slug:** `sora-2-text-to-video-pro`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text prompt describing the video you want to generate |
-| `resolution` | string | No | `"720p"` | 720p,1080p | The resolution of the generated video |
-| `aspect_ratio` | string | No | `"16:9"` | 9:16,16:9 | The aspect ratio of the generated video |
-| `duration` | integer | No | `"4"` | 4,8,12 | Duration of the generated video in seconds |
-
----
-
-## Sora 2 | Text to Video
-
-**Slug:** `sora-2-text-to-video`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text prompt describing the video you want to generate |
-| `aspect_ratio` | string | No | `"16:9"` | 9:16,16:9 | The aspect ratio of the generated video |
-| `duration` | integer | No | `"4"` | 4,8,12 | Duration of the generated video in seconds |
 
 ---
 
@@ -294,24 +254,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~120s. See the dedi
 
 ---
 
-## Google Veo 3 | Fast
-
-**Slug:** `veo-3-fast`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | — |
-| `duration` | string | No | `"8s"` | 4s,6s,8s | — |
-| `negative_prompt` | string | No | — | — | — |
-| `enhance_prompt` | boolean | No | `"true"` | — | — |
-| `seed` | integer | No | — | — | — |
-| `resolution` | string | No | `"720p"` | 720p,1080p | — |
-| `generate_audio` | boolean | No | `"true"` | — | — |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16 | — |
-| `auto_fix` | boolean | No | `"false"` | — | Whether to automatically attempt to fix prompts that fail content policy or other validation checks by rewriting them. |
-
----
-
 ## Minimax Hailuo V2 | Standard | Text to Video
 
 **Slug:** `minimax-hailuo-v2-standard-text-to-video`
@@ -336,23 +278,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~120s. See the dedi
 | `duration` | integer | No | `"5"` | 3,4,5,6,7,8,9,10,11,12 | Duration of the video in seconds Default value: "5" |
 | `camera_fixed` | boolean | No | `"false"` | — | Whether to fix the camera position |
 | `seed` | integer | No | — | — | Random seed to control video generation. |
-
----
-
-## Google Veo 3
-
-**Slug:** `veo-3`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | Text prompt for video generation |
-| `duration` | string | No | `"8s"` | 4s,6s,8s | — |
-| `negative_prompt` | string | No | — | — | — |
-| `enhance_prompt` | boolean | No | `"false"` | — | — |
-| `seed` | integer | No | — | — | — |
-| `resolution` | string | No | `"720p"` | 720p,1080p | — |
-| `generate_audio` | boolean | No | `"true"` | — | — |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16 | — |
 
 ---
 
@@ -469,23 +394,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~120s. See the dedi
 ## Motion Video | 14B
 
 **Slug:** `motion-video-14b`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The prompt to generate the video from. |
-| `negative_prompt` | string | Yes | — | — | The negative prompt to generate the video from. |
-| `image_url` | string | Yes | — | — | The URL of the image to use as a reference for the video generation. |
-| `video_url` | string | Yes | — | — | The URL of the video to use as a reference for the video generation. |
-| `resolution` | string | No | `"480p"` | 480p,580p,720p | The resolution of the video to generate. |
-| `num_inference_steps` | integer | No | `"30"` | — | The number of inference steps to use for the video generation. |
-| `image_guidance_scale` | number | No | `"2"` | — | The image guidance scale to use for the video generation. |
-| `pose_guidance_scale` | number | No | `"1.5"` | — | The pose guidance scale to use for the video generation. |
-
----
-
-## Motion Video | 1.3B
-
-**Slug:** `motion-video-1-3b`
 
 | Parameter | Type | Required | Default | Options / Constraints | Description |
 |-----------|------|----------|---------|----------------------|-------------|
@@ -942,33 +850,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~150s. See the dedi
 
 ---
 
-## Sora 2 | Image to Video | Pro
-
-**Slug:** `sora-2-image-to-video-pro`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text prompt describing the video you want to generate |
-| `resolution` | string | No | `"720p"` | 720p,1080p | The resolution of the generated video |
-| `aspect_ratio` | string | No | `"16:9"` | 9:16,16:9 | The aspect ratio of the generated video |
-| `duration` | integer | No | `"4"` | 4,8,12 | Duration of the generated video in seconds |
-| `image_url` | string | Yes | — | — | The URL of the image to use as the first frame |
-
----
-
-## Sora 2 | Image to Video
-
-**Slug:** `sora-2-image-to-video`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `prompt` | string | Yes | — | — | The text prompt describing the video you want to generate |
-| `image_url` | string | Yes | — | — | The URL of the image to use as the first frame |
-| `aspect_ratio` | string | No | `"16:9"` | 9:16,16:9 | The aspect ratio of the generated video |
-| `duration` | integer | No | `"4"` | 4,8,12 | Duration of the generated video in seconds |
-
----
-
 ## Wan | 2.5 | Preview | Image to Video
 
 **Slug:** `wan-2-5-preview-image-to-video`
@@ -1116,23 +997,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~150s. See the dedi
 
 ---
 
-## Runway | Act-Two
-
-**Slug:** `runway-act-two`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `character_type` | string | Yes | `"image"` | video,image | — |
-| `character_uri` | string | Yes | — | — | — |
-| `reference_uri` | string | No | — | — | — |
-| `aspect_ratio` | string | Yes | — | 1280:720,720:1280,960:960,1104:832,832:1104,1584:672 | — |
-| `body_control` | boolean | No | `"true"` | — | — |
-| `expression_intensity` | integer | No | `"3"` | — | — |
-| `seed` | integer | No | — | — | — |
-| `public_figure_moderation` | string | No | `"low"` | auto,low | — |
-
----
-
 ## PixVerse v5 | Transition
 
 **Slug:** `pixverse-v5-transition`
@@ -1244,20 +1108,6 @@ Pricing: 480p $0.1129/sec, 720p $0.2419/sec. Typical runtime ~150s. See the dedi
 | `generate_audio` | boolean | No | `"true"` | — | — |
 | `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16 | The aspect ratio of the generated video |
 | `resolution` | string | No | `"720p"` | 720p,1080p | Resolution of the generated video |
-
----
-
-## Google Veo 3 | Image to Video
-
-**Slug:** `veo-3-image-to-video`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `image_url` | string | Yes | — | — | The URL of the image used to generate video |
-| `prompt` | string | Yes | — | — | Text prompt for video generation |
-| `generate_audio` | boolean | No | `"true"` | — | — |
-| `aspect_ratio` | string | No | `"16:9"` | 16:9,9:16 | The aspect ratio of the generated video |
-| `resolution` | string | No | `"720p"` | 720p,1080p | — |
 
 ---
 

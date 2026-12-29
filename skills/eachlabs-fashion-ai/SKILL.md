@@ -24,7 +24,7 @@ Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai](h
 
 | Task | Model | Slug |
 |------|-------|------|
-| Fashion model generation | GPT Image v1.5 | `gpt-image-v1-5-text-to-image` |
+| Fashion model generation | GPT Image v2.6 | `gpt-image-v2-6-sunburst-text-to-image` |
 | Virtual try-on (best) | Bria Virtual Try-On | `bria-virtual-try-on` |
 | Virtual try-on (alt) | IDM VTON | `idm-vton` |
 | Garment on model | Wan v2.6 Image-to-Image | `wan-v2-6-image-to-image` |
@@ -63,11 +63,11 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "gpt-image-v1-5-text-to-image",
+    "model": "gpt-image-v2-6-sunburst-text-to-image",
     "version": "0.0.1",
     "input": {
       "prompt": "Professional fashion model wearing a tailored navy blazer, editorial photography, studio lighting, full body shot, neutral background",
-      "image_size": "1024x1536",
+      "size": "1024x1536",
       "quality": "high"
     }
   }'
@@ -105,7 +105,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
       "image_url": "https://example.com/fashion-model.jpg",
       "prompt": "Fashion model walking confidently on a runway, camera follows from front, professional fashion show lighting",
       "duration": "5",
-      "resolution": "1080p"
+      "quality": "1080p"
     }
   }'
 ```

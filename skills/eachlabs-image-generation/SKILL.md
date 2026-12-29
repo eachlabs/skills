@@ -1,6 +1,6 @@
 ---
 name: eachlabs-image-generation
-description: Generate new images from text prompts using EachLabs AI models. Supports text-to-image with multiple model families including Flux, GPT Image, Gemini, Imagen, Seedream, and more. Use when the user wants to create new images from text. For editing existing images, see eachlabs-image-edit.
+description: Generate new images from text prompts using EachLabs AI models. Supports text-to-image with multiple model families including Flux, GPT Image, Gemini, Seedream, and more. Use when the user wants to create new images from text. For editing existing images, see eachlabs-image-edit.
 metadata:
   author: eachlabs
   version: "1.0"
@@ -61,12 +61,10 @@ Poll until `status` is `"success"` or `"failed"`. The output image URL is in the
 | Flux 2 Flex | `flux-2-flex` | Flexible outputs |
 | Flux 2 LoRA | `flux-2-lora` | LoRA-powered generation |
 | XAI Grok Imagine | `xai-grok-imagine-text-to-image` | Creative and artistic |
-| GPT Image v1.5 | `gpt-image-v1-5-text-to-image` | High quality, transparent bg |
+| GPT Image v2.6 | `gpt-image-v2-6-sunburst-text-to-image` | High quality, transparent bg |
 | GPT Image v2 | `gpt-image-v2-text-to-image` | Highest-fidelity OpenAI model, strong in-image text |
 | Bytedance Seedream v4.5 | `bytedance-seedream-v4-5-text-to-image` | Bytedance latest |
 | Gemini 3 Pro Image | `gemini-3-pro-image-preview` | Google's latest |
-| Imagen 4 | `imagen4-preview` | Google Imagen 4 |
-| Imagen 4 Fast | `imagen-4-fast` | Fast Google quality |
 | Hunyuan Image v3 | `hunyuan-image-v3-text-to-image` | Tencent's latest |
 | Ideogram V3 Turbo | `ideogram-v3-turbo` | Text in images |
 | Minimax | `minimax-text-to-image` | High quality |
@@ -109,35 +107,20 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
   }'
 ```
 
-### Text-to-Image with GPT Image v1.5
+### Text-to-Image with GPT Image v2.6
 
 ```bash
 curl -X POST https://api.eachlabs.ai/v1/prediction \
   -H "Content-Type: application/json" \
   -H "X-API-Key: $EACHLABS_API_KEY" \
   -d '{
-    "model": "gpt-image-v1-5-text-to-image",
+    "model": "gpt-image-v2-6-sunburst-text-to-image",
     "version": "0.0.1",
     "input": {
       "prompt": "A minimalist logo for a coffee shop called Brew Lab, clean vector style",
       "background": "transparent",
       "quality": "high",
       "output_format": "png"
-    }
-  }'
-```
-
-### Text-to-Image with Imagen 4
-
-```bash
-curl -X POST https://api.eachlabs.ai/v1/prediction \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: $EACHLABS_API_KEY" \
-  -d '{
-    "model": "imagen4-preview",
-    "version": "0.0.1",
-    "input": {
-      "prompt": "A whimsical fairy tale castle on a floating island, digital art, highly detailed"
     }
   }'
 ```

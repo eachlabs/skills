@@ -39,7 +39,7 @@ Add `https://mcp.eachlabs.ai/mcp` as a remote MCP server, sign in, and choose yo
 Once installed, your coding agent can:
 
 - **"Generate a 10-second product demo video from this screenshot"** — text-to-video, image-to-video with 90+ models
-- **"Create a hero image for my landing page"** — text-to-image with Flux, GPT Image, Gemini, Imagen, and more
+- **"Create a hero image for my landing page"** — text-to-image with Flux, GPT Image, Gemini, and more
 - **"Add a voiceover to this video in 6 languages"** — Gemini TTS, lip sync, video translation
 - **"Compose a 30-second jingle for my app"** — full songs, instrumentals, lyrics with Mureka AI
 - **"Swap the model's face in these campaign photos"** — face swap across images
@@ -53,14 +53,14 @@ No context switching. No browser tabs. Just ask your agent.
 
 | Skill | What it does | Models |
 |-------|-------------|--------|
-| [eachlabs-video-generation](skills/eachlabs-video-generation/) | Text-to-video, image-to-video, transitions, motion control, talking heads, avatars | 94 |
-| [eachlabs-video-edit](skills/eachlabs-video-edit/) | Lip sync, video translation, subtitles, upscaling, style transfer, extension | 18 |
-| [eachlabs-image-generation](skills/eachlabs-image-generation/) | Text-to-image with Flux, GPT Image, Gemini, Imagen, Seedream, and more | 53 |
-| [eachlabs-image-edit](skills/eachlabs-image-edit/) | Style transfer, background removal, upscaling, inpainting, 3D generation | 78 |
+| [eachlabs-video-generation](skills/eachlabs-video-generation/) | Text-to-video, image-to-video, transitions, motion control, talking heads, avatars | 84 |
+| [eachlabs-video-edit](skills/eachlabs-video-edit/) | Lip sync, video translation, subtitles, upscaling, style transfer, extension | 17 |
+| [eachlabs-image-generation](skills/eachlabs-image-generation/) | Text-to-image with Flux, GPT Image, Gemini, Seedream, and more | 49 |
+| [eachlabs-image-edit](skills/eachlabs-image-edit/) | Style transfer, background removal, upscaling, inpainting, 3D generation | 71 |
 | [eachlabs-product-visuals](skills/eachlabs-product-visuals/) | E-commerce product shots, background replacement, lifestyle scenes, 360-degree views | 13 |
 | [eachlabs-fashion-ai](skills/eachlabs-fashion-ai/) | Fashion model imagery, virtual try-on, runway videos, campaign visuals | 13 |
 | [eachlabs-music](skills/eachlabs-music/) | Songs, instrumentals, lyrics, podcasts, stem separation, song recognition | 13 |
-| [eachlabs-voice-audio](skills/eachlabs-voice-audio/) | Gemini TTS, Deepgram and Whisper transcription, RVC voice conversion | 21 |
+| [eachlabs-voice-audio](skills/eachlabs-voice-audio/) | Gemini TTS, Deepgram and Whisper transcription, RVC voice conversion | 19 |
 | [eachlabs-face-swap](skills/eachlabs-face-swap/) | Face swap across images | 3 |
 | [eachlabs-workflows](skills/eachlabs-workflows/) | Chain multiple models into custom multi-step pipelines | -- |
 

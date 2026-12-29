@@ -201,21 +201,6 @@ Complete parameter reference for all video editing models. All models use versio
 
 ---
 
-## Runway Gen4 | Aleph
-
-**Slug:** `runway-gen4-aleph`
-
-| Parameter | Type | Required | Default | Options / Constraints | Description |
-|-----------|------|----------|---------|----------------------|-------------|
-| `public_figure_moderation` | string | No | `"auto"` | auto,low | — |
-| `prompt` | string | Yes | — | — | Text prompt for video generation Max lenght 1000 |
-| `video_url` | string | Yes | — | — | Input video to generate from. Videos must be less than 16MB. Only 5s of the input video will be used. |
-| `aspect_ratio` | string | Yes | `"1280:720"` | 1280:720,720:1280,1104:832,832:1104,960:960,1584:672 | An enumeration. |
-| `seed` | integer | No | — | — | Random seed. Set for reproducible generation |
-| `reference_images` | array | No | — | — | Reference image to influence the style or content of the output. |
-
----
-
 ## LatentSync
 
 **Slug:** `latentsync`
